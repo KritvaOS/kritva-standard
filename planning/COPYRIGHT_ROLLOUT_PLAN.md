@@ -3,15 +3,17 @@
 | Property | Value |
 |---|---|
 | Document | Rollout plan for decision D-1 |
-| Status | PROPOSED (Task KOS-STD-003) |
+| Status | OWNER-APPROVED EXECUTION PLAN (A-D06, 2026-12-03); rollout NOT_STARTED |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-11-15 |
+| Last Updated | 2026-12-03 |
 
 Target headers (D-1):
 
 - Public repositories: `Copyright (c) 2026 Kritva Robotics Private Limited.` and `SPDX-License-Identifier: Apache-2.0`.
 - Private repositories (kritva-raas, kritva-enterprise-program): the same copyright line and `All rights reserved.`
 - Upstream notices are never replaced.
+
+**Owner approval:** Dinesh approved execution of this controlled rollout on 2026-12-03 (A-D06, recorded as D-191 in kritva-program). This approves the plan and its per-repository change process; it does not mean any repository rollout step has been completed. KOS-STD-003 remains NOT_STARTED until execution begins.
 
 Current state: the core, sense, mind, motion, skill, community and raas READMEs show `Copyright (c) 2026 KritvaOS`. The header lints in core, community and raas hardcode that wording. KNX-RTL-DOC-002 and the VLSI documents say `Kritva Robotics`.
 
