@@ -11,7 +11,7 @@ Copyright (c) Kritva Robotics Private Limited.
 | Status | DRAFT |
 | Classification | PUBLIC |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-11-15 |
+| Last Updated | 2026-12-03 |
 
 > **Status notice:** This document is DRAFT. It becomes normative only after explicit approval by the authorized KRITVA owner. It records existing owner decisions and proposes governance for the standards in this repository. Items marked PROPOSED are not decisions.
 
@@ -29,14 +29,16 @@ It does not define technical rules for any engineering domain, and it does not r
 2. A standard becomes APPROVED only through explicit Owner approval, recorded against a repository commit in the document's approval record.
 3. A DRAFT or PROPOSED document, schema, template or example approves nothing by itself: no IP, tool, tool version, design, lifecycle transition or product integration.
 4. AI output (including from Claude or ChatGPT) is advisory. Only the Owner approves.
-5. Delegation to other approvers requires an Owner decision. No delegation matrix is approved yet (open item GOV-OI-001).
+5. Delegation to other approvers requires an explicit Owner decision. No delegation is approved; Dinesh remains the sole interim approver (A-D03, Owner-approved 2026-12-03).
+6. Role labels identify responsibilities only and do not independently confer approval authority. No delegation matrix is in force.
 
 ## 3. Relationship to kritva-program
 
 | Concern | Owner of the record |
 |---|---|
-| Planning, decisions, baseline, approvals ledger, gates, credit, status monitoring, project management, and program-level checks including standard-conformance checks | `kritva-program` |
-| All specifications: engineering rules, formats, schemas, templates and contracts (authoritative here from 2026-11-15) | `kritva-standard` |
+| Public-program planning, decisions, baseline, approvals ledger, gates, credit, status monitoring, project management, and program-level checks including standard-conformance checks | `kritva-program` |
+| Enterprise-program planning, decisions, baselines, approvals, gates, credit and status | `kritva-enterprise_program` (independent Enterprise authority) |
+| All reusable specifications: engineering rules, formats, schemas, templates and contracts (authoritative here from 2026-11-15) | `kritva-standard` |
 | Repository-specific implementation, and the scripts its local commit needs | The engineering repository |
 
 Two kinds of acceptance are kept apart:
@@ -95,7 +97,7 @@ Common standards use RFC 2119 MUST, MUST NOT, SHOULD and MAY. In an approved pro
 
 KRITVA-authored files use `Copyright (c) 2026 Kritva Robotics Private Limited.` (the year is the year of creation). Public repositories add `SPDX-License-Identifier: Apache-2.0`. Private repositories add `All rights reserved.` Upstream notices are never replaced. The licence line is the repository's real licence and is not copied from another repository.
 
-Where a repository's header lint enforces a different holder wording, the lint configuration and the headers change together under that repository's change process (open item GOV-OI-002).
+Where a repository's header lint enforces a different holder wording, the lint configuration and the headers change together under that repository's change process. The controlled rollout plan was approved for execution under A-D06 on 2026-12-03; GOV-OI-002 remains open until repository-specific rollout changes and verification are complete.
 
 ## 9. Change control
 
@@ -115,13 +117,13 @@ Evidence claims name the exact commit and result, and their scope. Software chec
 
 ## 12. Open items
 
-| ID | Item |
-|---|---|
-| GOV-OI-001 | Approval authority and delegation matrix. Decided 2026-11-15 (D-15): the Owner stays sole approver (interim, not independent); roles are defined on paper and nothing is delegated. Open until roles are written |
-| GOV-OI-002 | Rollout of the `Kritva Robotics Private Limited` wording, including header-lint configuration in other repositories. Plan in `planning/COPYRIGHT_ROLLOUT_PLAN.md` (approved under D-15, not executed) |
-| GOV-OI-003 | Approval and pin of the Engineering Contract (D-023), now copied to `common/contract/`; it controls over the acceptance standard where they differ. Proposal P-1 in `planning/PROPOSALS_FOR_KRITVA_PROGRAM.md`; not approved |
-| GOV-OI-004 | Pointer notices and cleanup of old copies in `kritva-program` and `kritva-core` (copies here are authoritative from 2026-11-15). Sequence approved under D-15: pointer banners, README link updates, then removal after one green check cycle; not executed |
-| GOV-OI-005 | Controlled list of decision-type names used across policies and templates |
+| ID | Item | State |
+|---|---|---|
+| GOV-OI-001 | Approval authority and roles. A-D03 (Owner-approved 2026-12-03) confirms Dinesh remains the sole interim approver, no delegation is approved, and role labels do not confer approval authority. | CLOSED — disposition recorded; no delegation matrix is in force |
+| GOV-OI-002 | Rollout of the `Kritva Robotics Private Limited` wording, including header-lint configuration in other repositories. The execution plan in `planning/COPYRIGHT_ROLLOUT_PLAN.md` is approved under A-D06 (2026-12-03). | OPEN — rollout execution and verification remain outstanding |
+| GOV-OI-003 | Approval and pin of the Engineering Contract (D-023), now copied to `common/contract/`. The contract is intended to control over the acceptance standard only where their engineering requirements overlap; it remains DRAFT and has no normative effect until separately approved and pinned. Proposal P-1 in `planning/PROPOSALS_FOR_KRITVA_PROGRAM.md` is not approved. | OPEN — Owner approval and immutable pin remain outstanding |
+| GOV-OI-004 | Pointer notices and cleanup of old copies in `kritva-program` and `kritva-core` (copies here are authoritative from 2026-11-15). Sequence approved under D-15: pointer banners, README link updates, then removal after one green check cycle. | OPEN — sequence approved; execution and verification remain outstanding |
+| GOV-OI-005 | Controlled list of decision-type names used across policies and templates. A-D03 confirms the need for a controlled vocabulary but does not approve a vocabulary or taxonomy. | OPEN — prepare a proposal and submit it for Owner review |
 
 ## 13. Approval record
 
@@ -136,6 +138,8 @@ Evidence claims name the exact commit and result, and their scope. Software chec
 | Approval commit | PENDING |
 
 **Approval statement:** This document is not an approved KRITVA governance baseline until Dinesh Annayya explicitly approves version 0.1.0 and the approval is recorded against the applicable repository commit.
+
+**Phase A note (2026-12-03):** A-D03 authorizes the revisions and dispositions above; it does not approve KSTD-GOV-001. This document remains DRAFT pending a separate Owner approval.
 
 ---
 
