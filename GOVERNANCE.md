@@ -37,7 +37,7 @@ It does not define technical rules for any engineering domain, and it does not r
 | Concern | Owner of the record |
 |---|---|
 | Public-program planning, decisions, baseline, approvals ledger, gates, credit, status monitoring, project management, and program-level checks including standard-conformance checks | `kritva-program` |
-| Enterprise-program planning, decisions, baselines, approvals, gates, credit and status | `kritva-enterprise_program` (independent Enterprise authority) |
+| Enterprise-program planning, decisions, baselines, approvals, gates, credit and status | GitHub slug: `KritvaOS/kritva-enterprise_program`; display name: `Kritva Enterprise Program`; canonical program identity: `kritva-enterprise-program` (independent Enterprise authority) |
 | All reusable specifications: engineering rules, formats, schemas, templates and contracts (authoritative here from 2026-11-15) | `kritva-standard` |
 | Repository-specific implementation, and the scripts its local commit needs | The engineering repository |
 
