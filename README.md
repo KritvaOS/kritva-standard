@@ -10,8 +10,8 @@ SPDX-License-Identifier: Apache-2.0
 | Project | KritvaOS |
 | Repository | `KritvaOS/kritva-standard` |
 | Repository Type | Documentation |
-| Visibility Class | Not yet decided (no visibility decision is recorded for this repository) |
-| GitHub Setting | PUBLIC (seen on the repository page on 2026-11-14; not owner-attested) |
+| Visibility Class | PUBLIC (Owner-confirmed 2026-12-03; see A-D02 and GOVERNANCE.md §7) |
+| GitHub Setting | PUBLIC (Owner-confirmed 2026-12-03) |
 | Lifecycle Status | ACTIVE (VLSI drafts and migrated common specifications exist; software, embedded and mechanical not started) |
 | Repository Owner | Dinesh Annayya (`dineshannayya`) |
 | Architecture | Not applicable (a standards repository); the domain layout is in [ENGINEERING_STANDARDS_ROADMAP.md](ENGINEERING_STANDARDS_ROADMAP.md) |
