@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-source-ref.schema.json",
+  "title": "MMR Canonical Source Reference",
+  "description": "Immutable pointer to a canonical source record. Does not duplicate source authority or mutable status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repository",
+    "path",
+    "commit",
+    "record_type",
+    "evidence_state",
+    "source_maturity"
+  ],
+  "properties": {
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "record_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "DECISION",
+        "MILESTONE",
+        "TASK",
+        "RISK",
+        "ISSUE",
+        "DEPENDENCY",
+        "GATE",
+        "HAZARD",
+        "REVIEW",
+        "APPROVAL",
+        "ACTION",
+        "STATUS",
+        "OTHER"
+      ]
+    },
+    "evidence_state": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "UNAVAILABLE",
+        "INCOMPLETE",
+        "CONTRADICTORY"
+      ]
+    },
+    "source_maturity": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact maturity/status label from the source at the pinned commit; do not normalise or infer."
+    },
+    "locator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Heading, section, row or other locator where no stable record ID exists."
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
