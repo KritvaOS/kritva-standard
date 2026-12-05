@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-program-config.schema.json",
+  "title": "Kritva MMR Programme Configuration",
+  "description": "Programme-owned configuration. Community and Enterprise maintain independent copies and authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "config_version",
+    "program_id",
+    "standard_id",
+    "standard_version",
+    "review_cadence",
+    "authority",
+    "source_registry",
+    "action_policy",
+    "retention_policy",
+    "read_only_inputs"
+  ],
+  "properties": {
+    "config_version": {
+      "const": "0.1.0"
+    },
+    "program_id": {
+      "enum": [
+        "kritva-program",
+        "kritva-enterprise-program"
+      ]
+    },
+    "standard_id": {
+      "const": "KSTD-GOV-001"
+    },
+    "standard_version": {
+      "type": "string",
+      "pattern": "^0\\.1\\.0$"
+    },
+    "review_cadence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interval",
+        "unit"
+      ],
+      "properties": {
+        "interval": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "enum": [
+            "DAY",
+            "WEEK",
+            "MONTH",
+            "QUARTER"
+          ]
+        },
+        "anchor_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_owner",
+        "approval_authority",
+        "independent_review_required"
+      ],
+      "properties": {
+        "review_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_authority": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reference to the programme's own approval procedure/role."
+        },
+        "independent_review_required": {
+          "type": "boolean"
+        },
+        "independent_review_topics": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "SAFETY",
+              "SECURITY",
+              "ACCEPTANCE",
+              "BASELINE",
+              "GATE",
+              "OTHER"
+            ]
+          }
+        }
+      }
+    },
+    "source_registry": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_class",
+          "repository",
+          "path",
+          "authority_scope",
+          "required"
+        ],
+        "properties": {
+          "source_class": {
+            "enum": [
+              "STATUS",
+              "DECISION",
+              "BASELINE",
+              "APPROVAL",
+              "MILESTONE",
+              "RISK",
+              "ISSUE",
+              "DEPENDENCY",
+              "HAZARD",
+              "GATE",
+              "REVIEW",
+              "ACTION",
+              "OTHER"
+            ]
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority_scope": {
+            "enum": [
+              "OWN_PROGRAM",
+              "ENGINEERING",
+              "PUBLIC_READ_ONLY"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "action_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mmr_owned_actions_allowed",
+        "canonical_action_home"
+      ],
+      "properties": {
+        "mmr_owned_actions_allowed": {
+          "type": "boolean"
+        },
+        "canonical_action_home": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "retention_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration",
+        "unit",
+        "amendment_policy"
+      ],
+      "properties": {
+        "duration": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "enum": [
+            "MONTH",
+            "YEAR",
+            "PERMANENT"
+          ]
+        },
+        "amendment_policy": {
+          "enum": [
+            "APPEND_ONLY_SUPERSEDING_RECORD",
+            "APPEND_ONLY_AMENDMENT"
+          ]
+        }
+      }
+    },
+    "read_only_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "path",
+          "commit",
+          "authority_scope"
+        ],
+        "properties": {
+          "repository": {
+            "const": "KritvaOS/kritva-program"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "authority_scope": {
+            "const": "PUBLIC_READ_ONLY"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "program_id": {
+            "const": "kritva-program"
+          }
+        },
+        "required": [
+          "program_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "read_only_inputs": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "program_id": {
+            "const": "kritva-enterprise-program"
+          }
+        },
+        "required": [
+          "program_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "read_only_inputs": {
+            "items": {
+              "required": [
+                "repository",
+                "path",
+                "commit",
+                "authority_scope"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
