@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-review.schema.json",
+  "title": "Kritva MMR Review Record",
+  "description": "Point-in-time programme MMR record. It is not an approval, gate closure, acceptance or credit record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_id",
+    "program_id",
+    "program_repository",
+    "review_period",
+    "prepared_at",
+    "reviewer",
+    "source_cutoff",
+    "sources",
+    "findings",
+    "actions",
+    "escalations",
+    "outcome",
+    "approval_ref",
+    "supersedes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "review_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,63}$"
+    },
+    "program_id": {
+      "type": "string",
+      "enum": [
+        "kritva-program",
+        "kritva-enterprise-program"
+      ]
+    },
+    "program_repository": {
+      "type": "string",
+      "enum": [
+        "KritvaOS/kritva-program",
+        "KritvaOS/kritva-enterprise-program"
+      ]
+    },
+    "review_period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "prepared_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "capacity"
+      ],
+      "properties": {
+        "identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capacity": {
+          "type": "string",
+          "enum": [
+            "HUMAN",
+            "AI_ASSISTED",
+            "AI_ONLY"
+          ]
+        },
+        "independence": {
+          "type": "string",
+          "enum": [
+            "INDEPENDENT",
+            "NOT_INDEPENDENT",
+            "NOT_ASSESSED"
+          ]
+        }
+      }
+    },
+    "source_cutoff": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "mmr-source-ref.schema.json"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "topic",
+          "assessment",
+          "summary",
+          "source_refs"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "WATCH",
+              "ESCALATE",
+              "UNKNOWN"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "limitation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "mmr-action-ref.schema.json"
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "escalation_id",
+          "authority",
+          "reason",
+          "source_refs"
+        ],
+        "properties": {
+          "escalation_id": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "ON_TRACK",
+        "WATCH",
+        "ESCALATE",
+        "INCOMPLETE"
+      ]
+    },
+    "approval_ref": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "program_id",
+        "record_id",
+        "commit"
+      ],
+      "properties": {
+        "program_id": {
+          "type": "string",
+          "enum": [
+            "kritva-program",
+            "kritva-enterprise-program"
+          ]
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "program_id": {
+            "const": "kritva-program"
+          }
+        },
+        "required": [
+          "program_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "program_repository": {
+            "const": "KritvaOS/kritva-program"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "program_id": {
+            "const": "kritva-enterprise-program"
+          }
+        },
+        "required": [
+          "program_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "program_repository": {
+            "const": "KritvaOS/kritva-enterprise-program"
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "review_period": {
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
