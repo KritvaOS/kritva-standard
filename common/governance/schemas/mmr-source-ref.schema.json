@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-source-ref.schema.json",
+  "$id": "urn:kritva:mmr:source-ref:0.1.0",
   "title": "MMR Source Reference",
   "description": "Immutable or explicitly qualified source reference. Status/maturity are observations, not authoritative source mutations.",
   "type": "object",
