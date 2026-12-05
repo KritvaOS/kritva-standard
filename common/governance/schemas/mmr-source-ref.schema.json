@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-source-ref.schema.json",
+  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/common/governance/schemas/mmr-source-ref.schema.json",
   "title": "MMR Canonical Source Reference",
   "description": "Immutable pointer to a canonical source record. Does not duplicate source authority or mutable status.",
   "type": "object",
