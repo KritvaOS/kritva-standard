@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 | Field | Value |
 |---|---|
-| Document ID | KSTD-GOV-002 |
+| Document ID | KSTD-GOV-006 |
 | Repository | `KritvaOS/kritva-standard` |
 | Version | 0.1.0 |
 | Status | DRAFT — proposed for Owner review |
@@ -189,7 +189,7 @@ A programme MUST pin the exact standard/schema version it adopts. Updating a pin
 
 | ID | Decision | State |
 |---|---|---|
-| MMR-OI-001 | Confirm formal document ID KSTD-GOV-002 and working designation MMR-001 | OPEN |
+| MMR-OI-001 | Confirm formal document ID KSTD-GOV-006 and working designation MMR-001 | OPEN |
 | MMR-OI-002 | Community review cadence, authorities and escalation route | OPEN — programme owner |
 | MMR-OI-003 | Enterprise review cadence, authorities and escalation route | OPEN — Enterprise owner |
 | MMR-OI-004 | Canonical action-record home for each programme; MMR-owned actions remain disabled until approved | OPEN |
@@ -202,7 +202,7 @@ A programme MUST pin the exact standard/schema version it adopts. Updating a pin
 
 | Field | Value |
 |---|---|
-| Document ID | KSTD-GOV-002 |
+| Document ID | KSTD-GOV-006 |
 | Version | 0.1.0 |
 | Status | DRAFT |
 | Owner / Approver | Dinesh Annayya (interim) |
