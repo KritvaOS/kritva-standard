@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/common/governance/schemas/mmr-action-ref.schema.json",
+  "title": "MMR Action Reference",
+  "description": "Reference to an existing canonical action or a programme-authorised MMR-owned action.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action_id",
+    "ownership",
+    "source_ref",
+    "owner",
+    "due_date",
+    "status",
+    "note"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ownership": {
+      "type": "string",
+      "enum": [
+        "EXTERNAL_CANONICAL",
+        "MMR_PROGRAMME_OWNED"
+      ]
+    },
+    "source_ref": {
+      "oneOf": [
+        {
+          "$ref": "mmr-source-ref.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Accountable person or role; required for every open action."
+    },
+    "due_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "DONE",
+        "CANCELLED",
+        "UNKNOWN"
+      ]
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "ownership": {
+            "const": "EXTERNAL_CANONICAL"
+          }
+        },
+        "required": [
+          "ownership"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_ref": {
+            "$ref": "mmr-source-ref.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ownership": {
+            "const": "MMR_PROGRAMME_OWNED"
+          }
+        },
+        "required": [
+          "ownership"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_ref": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "config_version": "0.1.0",
+  "program_id": "kritva-program",
+  "program_repository": "KritvaOS/kritva-program",
+  "standard_id": "KSTD-GOV-006",
+  "standard_version": "0.1.0",
+  "schema_version": "0.1.0",
+  "status": "PROPOSED",
+  "cadence": {
+    "status": "OPEN",
+    "interval": null
+  },
+  "freshness_policy": {
+    "status": "OPEN",
+    "max_age_days": null
+  },
+  "authorities": {
+    "reviewer": null,
+    "approver": null,
+    "escalation_route": null,
+    "status": "OPEN"
+  },
+  "source_repositories": [],
+  "action_policy": {
+    "mode": "REFERENCE_ONLY",
+    "canonical_location": null,
+    "status": "OPEN"
+  },
+  "retention_policy": {
+    "status": "OPEN",
+    "duration": null
+  },
+  "thresholds": {
+    "status": "OPEN",
+    "policy_ref": null
+  }
+}
