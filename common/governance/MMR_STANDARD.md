@@ -151,6 +151,8 @@ Enterprise may reference public Community evidence using immutable public commit
 
 A conforming implementation MUST validate review records, source references, action references and programme configuration against the schemas published alongside this standard.
 
+Validation MUST enable JSON Schema Draft 2020-12 format assertion for date-time and date values. Cross-field and referential checks that JSON Schema cannot express MUST be performed by the programme-level conformance checker.
+
 Validation MUST check:
 - required fields, types, identifiers and timezone-aware timestamps;
 - period ordering and full commit SHA format;
