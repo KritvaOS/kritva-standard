@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-review.schema.json",
+  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/common/governance/schemas/mmr-review.schema.json",
   "title": "Kritva MMR Review Record",
   "description": "Point-in-time programme MMR record. It is not an approval, gate closure, acceptance or credit record.",
   "type": "object",
