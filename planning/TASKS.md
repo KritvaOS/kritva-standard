@@ -26,3 +26,4 @@ These IDs let commits in this repository carry a `Task:` footer under the Kritva
 | KOS-STD-013 | Rename `VLSI/` to `vlsi/` and update path references | DONE 2026-11-15 (Owner ran the rename; references updated) | CMN-OI-008 |
 | KOS-STD-014 | Bring kritva-standard to contract section 8 for documents-only repositories: add the `secret-scan` and `commit-message-check` workflows and a local commit checker (base copy) | DRAFTED (files prepared; awaiting merge) | Contract review 2026-11-16 |
 | KOS-STD-015 | Per-repository review register convention: proposal text only (`planning/REVIEW_REGISTER_CONVENTION.proposed.md`); not adopted, nothing mandatory | DRAFTED, awaiting Owner review | Owner request 2026-11-23 |
+| KOS-STD-016 | Prepare MMR-001 shared governance standard, schemas and report template for Owner review | DRAFTED — proposal branch; not approved or baselined | KSTD-GOV-006 (provisional); MMR implementation-readiness review |
