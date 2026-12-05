@@ -194,7 +194,7 @@ A programme MUST pin the exact standard/schema version it adopts. Updating a pin
 | MMR-OI-001 | Confirm formal document ID KSTD-GOV-006 and working designation MMR-001 | OPEN |
 | MMR-OI-002 | Community review cadence, authorities and escalation route | OPEN — programme owner |
 | MMR-OI-003 | Enterprise review cadence, authorities and escalation route | OPEN — Enterprise owner |
-| MMR-OI-004 | Canonical action-record home for each programme; MMR-owned actions remain disabled until approved | OPEN |
+| MMR-OI-004 | Canonical action-record home for each programme; MMR-owned actions remain disabled until approved | RESOLVED BY SEPARATE PROGRAMME DECISIONS: PUB:D-197 and ENT:ED-113 each locate the programme-local register at `v2/planning/mmr/actions.json`; no shared register |
 | MMR-OI-005 | Programme-specific freshness windows and severity thresholds | OPEN |
 | MMR-OI-006 | Retention, amendment and supersession controls for approved records | OPEN |
 | MMR-OI-007 | Whether particular review classes require an independent human reviewer | OPEN |
