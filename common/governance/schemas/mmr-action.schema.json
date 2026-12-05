@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-action.schema.json",
+  "$id": "urn:kritva:mmr:action:0.1.0",
   "title": "MMR Action Reference or Action",
   "description": "Prefer references to canonical action records. MMR-owned actions are permitted only when programme configuration explicitly authorises them.",
   "type": "object",
