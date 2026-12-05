@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-program-config.schema.json",
+  "title": "Kritva MMR Programme Configuration",
+  "description": "Programme-owned MMR configuration. Values that have not been approved must remain OPEN.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "config_version",
+    "program_id",
+    "program_repository",
+    "standard_id",
+    "standard_version",
+    "schema_version",
+    "status",
+    "cadence",
+    "freshness_policy",
+    "authorities",
+    "source_repositories",
+    "action_policy",
+    "retention_policy",
+    "thresholds"
+  ],
+  "properties": {
+    "config_version": {
+      "const": "0.1.0"
+    },
+    "program_id": {
+      "type": "string",
+      "enum": [
+        "kritva-program",
+        "kritva-enterprise-program"
+      ]
+    },
+    "program_repository": {
+      "type": "string",
+      "enum": [
+        "KritvaOS/kritva-program",
+        "KritvaOS/kritva-enterprise-program"
+      ]
+    },
+    "standard_id": {
+      "const": "KSTD-GOV-002"
+    },
+    "standard_version": {
+      "type": "string",
+      "pattern": "^0\\.1\\.0$"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PROPOSED",
+        "APPROVED",
+        "SUSPENDED"
+      ]
+    },
+    "cadence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "interval"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "APPROVED"
+          ]
+        },
+        "interval": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "freshness_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "max_age_days"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "APPROVED"
+          ]
+        },
+        "max_age_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "authorities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "approver",
+        "escalation_route",
+        "status"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approver": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "escalation_route": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "APPROVED"
+          ]
+        }
+      }
+    },
+    "source_repositories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+      },
+      "uniqueItems": true
+    },
+    "action_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "canonical_location",
+        "status"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "REFERENCE_ONLY",
+            "PROGRAMME_OWNED_REGISTER"
+          ]
+        },
+        "canonical_location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "APPROVED"
+          ]
+        }
+      }
+    },
+    "retention_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "duration"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "APPROVED"
+          ]
+        },
+        "duration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "policy_ref"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "APPROVED"
+          ]
+        },
+        "policy_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "program_id": {
+            "const": "kritva-program"
+          }
+        },
+        "required": [
+          "program_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "program_repository": {
+            "const": "KritvaOS/kritva-program"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "program_id": {
+            "const": "kritva-enterprise-program"
+          }
+        },
+        "required": [
+          "program_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "program_repository": {
+            "const": "KritvaOS/kritva-enterprise-program"
+          }
+        }
+      }
+    }
+  ]
+}
