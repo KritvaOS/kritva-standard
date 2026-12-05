@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 | Field | Value |
 |---|---|
-| Document ID | KSTD-GOV-006 |
+| Document ID | KSTD-GOV-006 (Owner-confirmed identifier; standard approval remains pending) |
 | Repository | `KritvaOS/kritva-standard` |
 | Version | 0.1.0 |
 | Status | DRAFT — proposed for Owner review |
@@ -211,7 +211,7 @@ A programme MUST pin the exact standard/schema version it adopts. Updating a pin
 | Approval date | PENDING |
 | Approval commit | PENDING |
 
-**Approval statement:** This proposal is not an approved KRITVA standard until the Owner explicitly approves this version and records approval against the applicable repository commit.
+**Approval statement:** This proposal is not an approved KRITVA standard until the Owner explicitly approves this version and records approval against the applicable repository commit. The Owner's confirmation of MMR-OI-001 establishes the document identifier and working designation only; it is not approval of this standard or resolution of MMR-OI-002 through MMR-OI-008.
 
 ---
 
