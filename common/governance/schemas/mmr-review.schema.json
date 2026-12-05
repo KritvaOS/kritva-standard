@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kritva:mmr:review:0.1.0",
+  "title": "Kritva MMR Review Record",
+  "description": "Programme-local immutable review record. Approval and source references resolve in the owning programme.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_id",
+    "program_id",
+    "review_period",
+    "created_at",
+    "sources",
+    "findings",
+    "actions",
+    "escalations",
+    "review_outcome",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "review_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]{2,127}$"
+    },
+    "program_id": {
+      "enum": [
+        "kritva-program",
+        "kritva-enterprise-program"
+      ]
+    },
+    "review_period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "mmr-source-ref.schema.json"
+      },
+      "minItems": 1
+    },
+    "milestone_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+::[A-Z0-9][A-Z0-9._-]+$"
+      }
+    },
+    "decision_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(PUB:D-[0-9]+|ENT:ED-[0-9]+)$"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "topic",
+          "assessment",
+          "source_ids",
+          "statement"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic": {
+            "enum": [
+              "DELIVERY",
+              "SCHEDULE",
+              "RISK",
+              "ISSUE",
+              "DEPENDENCY",
+              "SAFETY",
+              "SECURITY",
+              "QUALITY",
+              "GATE",
+              "GOVERNANCE",
+              "RESOURCE",
+              "OTHER"
+            ]
+          },
+          "assessment": {
+            "enum": [
+              "ON_TRACK",
+              "WATCH",
+              "AT_RISK",
+              "BLOCKED",
+              "INCOMPLETE",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "risk_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "issue_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "dependency_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "gate_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "decision_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "uncertainty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "mmr-action.schema.json"
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "escalation_id",
+          "reason",
+          "authority_ref"
+        ],
+        "properties": {
+          "escalation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requested_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "PROPOSED",
+              "SUBMITTED",
+              "ACKNOWLEDGED",
+              "RESOLVED",
+              "DECLINED",
+              "UNKNOWN"
+            ]
+          }
+        }
+      }
+    },
+    "review_outcome": {
+      "enum": [
+        "SATISFACTORY",
+        "ATTENTION_REQUIRED",
+        "BLOCKED",
+        "INCOMPLETE",
+        "PENDING_APPROVAL"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED",
+            "NOT_REQUIRED"
+          ]
+        },
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "approved_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "approver_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "supersedes_review_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "amendment_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "review_period": {
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "APPROVED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "approval"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "required": [
+              "approval_ref",
+              "approved_at",
+              "approved_revision",
+              "approver_role"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

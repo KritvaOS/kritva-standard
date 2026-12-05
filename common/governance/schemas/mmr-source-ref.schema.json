@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kritva:mmr:source-ref:0.1.0",
+  "title": "MMR Source Reference",
+  "description": "Immutable or explicitly qualified source reference. Status/maturity are observations, not authoritative source mutations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "source_kind",
+    "repository",
+    "path",
+    "commit",
+    "evidence_state",
+    "record_type"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]{2,127}$"
+    },
+    "source_kind": {
+      "enum": [
+        "GIT_FILE",
+        "GITHUB_PR",
+        "CI_RUN",
+        "EXTERNAL_RECORD"
+      ]
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Repository-relative path, PR locator, CI run locator, or external stable locator as appropriate."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full immutable source commit SHA. For non-Git sources, use the commit of the repository record that pins the external locator."
+    },
+    "record_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "record_type": {
+      "enum": [
+        "DECISION",
+        "TASK",
+        "MILESTONE",
+        "RISK",
+        "ISSUE",
+        "DEPENDENCY",
+        "HAZARD",
+        "GATE",
+        "APPROVAL",
+        "REVIEW",
+        "ACTION",
+        "CI_EVIDENCE",
+        "DOCUMENT",
+        "OTHER"
+      ]
+    },
+    "evidence_state": {
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "UNAVAILABLE",
+        "CONFLICTING",
+        "UNKNOWN"
+      ]
+    },
+    "maturity": {
+      "enum": [
+        "DRAFT",
+        "PROPOSED",
+        "IN_REVIEW",
+        "APPROVED",
+        "ACCEPTED",
+        "REJECTED",
+        "UNKNOWN",
+        "NOT_STATED"
+      ]
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "retrieved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "read_only": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_kind": {
+            "const": "GIT_FILE"
+          }
+        },
+        "required": [
+          "source_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "path": {
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_kind": {
+            "const": "CI_RUN"
+          }
+        },
+        "required": [
+          "source_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "record_id"
+        ]
+      }
+    }
+  ]
+}
