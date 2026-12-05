@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-program-config.schema.json",
+  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/common/governance/schemas/mmr-program-config.schema.json",
   "title": "Kritva MMR Programme Configuration",
   "description": "Programme-owned MMR configuration. Values that have not been approved must remain OPEN.",
   "type": "object",
