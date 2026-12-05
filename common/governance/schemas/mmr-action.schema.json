@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-action.schema.json",
+  "title": "MMR Action Reference or Action",
+  "description": "Prefer references to canonical action records. MMR-owned actions are permitted only when programme configuration explicitly authorises them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action_id",
+    "ownership",
+    "status",
+    "origin_review_id"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]{2,127}$"
+    },
+    "ownership": {
+      "enum": [
+        "EXTERNAL_CANONICAL",
+        "MMR_OWNED"
+      ]
+    },
+    "canonical_source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Pinned canonical action record reference; required for EXTERNAL_CANONICAL."
+    },
+    "owner": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Accountable named person or role; mandatory for open MMR-owned actions."
+    },
+    "due_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Null is not an implicit unknown; due_date_state must explicitly identify UNKNOWN."
+    },
+    "due_date_state": {
+      "enum": [
+        "KNOWN",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "COMPLETED",
+        "CANCELLED",
+        "SUPERSEDED"
+      ]
+    },
+    "origin_review_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completion_evidence": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "ownership": {
+            "const": "EXTERNAL_CANONICAL"
+          }
+        },
+        "required": [
+          "ownership"
+        ]
+      },
+      "then": {
+        "required": [
+          "canonical_source"
+        ],
+        "properties": {
+          "canonical_source": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ownership": {
+            "const": "MMR_OWNED"
+          }
+        },
+        "required": [
+          "ownership"
+        ]
+      },
+      "then": {
+        "properties": {
+          "canonical_source": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "OPEN",
+              "IN_PROGRESS",
+              "BLOCKED"
+            ]
+          },
+          "ownership": {
+            "const": "MMR_OWNED"
+          }
+        },
+        "required": [
+          "status",
+          "ownership"
+        ]
+      },
+      "then": {
+        "required": [
+          "owner",
+          "due_date_state"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "due_date_state": {
+            "const": "KNOWN"
+          }
+        },
+        "required": [
+          "due_date_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "due_date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "due_date_state": {
+            "enum": [
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ]
+          }
+        },
+        "required": [
+          "due_date_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "due_date": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}
