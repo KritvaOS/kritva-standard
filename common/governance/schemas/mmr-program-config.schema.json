@@ -40,7 +40,7 @@
       ]
     },
     "standard_id": {
-      "const": "KSTD-GOV-002"
+      "const": "KSTD-GOV-006"
     },
     "standard_version": {
       "type": "string",
