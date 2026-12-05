@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-action-ref.schema.json",
+  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/common/governance/schemas/mmr-action-ref.schema.json",
   "title": "MMR Action Reference",
   "description": "Reference to an existing canonical action or a programme-authorised MMR-owned action.",
   "type": "object",
