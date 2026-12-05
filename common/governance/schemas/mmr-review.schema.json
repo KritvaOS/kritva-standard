@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/KritvaOS/kritva-standard/blob/main/common/governance/schemas/mmr-review.schema.json",
+  "$id": "urn:kritva:mmr:review:0.1.0",
   "title": "Kritva MMR Review Record",
   "description": "Programme-local immutable review record. Approval and source references resolve in the owning programme.",
   "type": "object",
