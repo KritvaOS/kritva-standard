@@ -11,7 +11,7 @@ SPDX-License-Identifier: Apache-2.0
 | Prepared at | `<timezone-aware timestamp>` |
 | Reviewer | `<identity and capacity>` |
 | Source cutoff | `<40-character commit SHA>` |
-| Standard/schema | `KSTD-GOV-002 v0.1.0 / schema 0.1.0` |
+| Standard/schema | `KSTD-GOV-006 (provisional) v0.1.0 / schema 0.1.0` |
 | Status | DRAFT |
 
 > This report is an MMR assessment only. It does not approve acceptance, award credit, change a baseline, close a gate or complete a milestone.
