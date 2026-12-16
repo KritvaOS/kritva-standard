@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/VLSI/ip-standard/schemas/ip-lifecycle.schema.json",
+  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/vlsi/ip-standard/schemas/ip-lifecycle.schema.json",
   "title": "KRITVA IP Lifecycle Record",
   "description": "KRITVA IP lifecycle record, including lifecycle state, assurance level, ownership, provenance, verification, maintenance, relationships, and lifecycle decisions.",
   "type": "object",

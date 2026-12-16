@@ -28,7 +28,7 @@ This plan defines the minimum tests for the programme-level MMR conformance chec
 3. Branch name, tag or abbreviated SHA used as the only evidence pin.
 4. Malformed or non-lowercase 40-character Git commit SHA.
 5. Missing repository path, source record type or source maturity.
-6. Invalid date/date-time or timestamp without timezone; validator format assertion disabled.
+6. Invalid date/date-time or timestamp without timezone; validator format assertion disabled. A run whose validator has no `date-time` format checker (for Python `jsonschema`, `rfc3339-validator` not installed; see the standard, section 14) counts as format assertion disabled.
 7. Review period start later than period end.
 8. A material finding with no source reference and no explicit evidence limitation.
 9. A source reference used by a finding that is absent from the review's source list.

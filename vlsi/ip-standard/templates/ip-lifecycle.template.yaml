@@ -3,7 +3,7 @@
 # Copyright (c) Kritva Robotics.
 # Template Version: 0.1.0
 # Status: DRAFT
-# Schema: VLSI/ip-standard/schemas/ip-lifecycle.schema.json
+# Schema: vlsi/ip-standard/schemas/ip-lifecycle.schema.json
 # Replace placeholders with verified information before use.
 # This template must not be treated as an approved lifecycle record.
 
