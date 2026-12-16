@@ -1,181 +1,218 @@
-# Kritva Monitoring and Management Review Standard
+# Kritva Management Monitoring and Review Standard
 
 Copyright (c) 2026 Kritva Robotics Private Limited.
 SPDX-License-Identifier: Apache-2.0
 
 | Field | Value |
 |---|---|
-| Document ID | KSTD-GOV-006 (PROPOSED; provisional identifier, Owner confirmation OPEN) |
+| Document ID | KSTD-GOV-006 (Owner-confirmed identifier; standard approval remains pending) |
 | Repository | `KritvaOS/kritva-standard` |
 | Version | 0.1.0 |
-| Status | PROPOSED — not approved |
+| Status | DRAFT — proposed for Owner review |
 | Classification | PUBLIC |
-| Owner / Approver | Dinesh Annayya (`dineshannayya`) — Owner / sole interim approver |
-| Last Updated | 2026-12-16 |
+| Owner / Approver | Dinesh Annayya (interim; not independent) |
+| Last Updated | 2026-12-05 |
 | Approval | PENDING |
 
-> This proposal defines a common review and reporting method. It does not approve a programme, create authority, change a baseline, accept engineering work, close a gate or award credit. AI-generated content is advisory.
+> This proposal defines a reusable management monitoring and review method. It is not approved, does not create programme authority, and does not authorise changes to any programme or engineering record.
 
 ## 1. Purpose
 
-The Monitoring and Management Review (MMR) is a periodic, evidence-based review of programme health, delivery, dependencies, risks, issues, gates, decisions and follow-up actions. It consolidates references to authoritative records so that authorised programme reviewers can assess current conditions and decide what requires attention.
+This standard defines a repeatable, evidence-based review of programme health, delivery, risks, issues, dependencies, gates, decisions and actions. It gives reviewers a common way to identify deviations, assess evidence freshness and escalate matters to the authority that owns them.
 
-MMR is a review mechanism, not a system of record for the underlying engineering or programme entities.
+MMR is a review and reporting layer. It is not a planning system, risk register, issue tracker, approval ledger, acceptance mechanism, gate authority or source of programme credit.
 
-## 2. Scope and ownership
+## 2. Scope and applicability
 
-This standard defines reusable requirements, vocabulary, record structure and evidence rules.
+This common standard is intended for independent configuration by:
+- Community programme: canonical identity `kritva-program`.
+- Enterprise programme: canonical identity `kritva-enterprise-program`.
 
-- `kritva-standard` owns this common standard, schemas and report template.
-- `kritva-program` owns Community MMR configuration, Community review records and Community authority.
-- `kritva-enterprise-program` owns Enterprise MMR configuration, Enterprise review records and Enterprise authority.
-- Engineering repositories remain authoritative for engineering-owned tasks, risks, issues, dependencies, hazards, reviews and technical evidence.
-- Community and Enterprise decision streams, baselines, approvals, gates and records remain independent.
+Each programme MUST own its own configuration, review records, approval references and follow-up. The two programmes MUST NOT share a mutable MMR record store or approval stream.
 
-Enterprise may consume Community/public evidence only as explicitly authorised, commit-pinned, read-only input. It must not edit, approve, supersede or imply authority over Community records. Use qualified cross-program identifiers (for example `PUB:D-133` and `ENT:ED-087`). Milestone identity is programme-qualified (for example `kritva-program::V2-M4`).
+Engineering repositories remain authoritative for their own engineering facts and records. A programme may consume their evidence only through the source-registration and review processes it already governs.
 
-## 3. Normative language
+## 3. Authority boundaries
 
-The terms MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT and MAY are to be interpreted as normative requirements. A programme may strengthen a requirement but MUST NOT weaken a MUST or MUST NOT without an approved amendment to this standard.
+1. `kritva-standard` owns this reusable method, schemas and templates.
+2. Each programme owns its configuration, review cadence, review records, approval authority, escalation route and programme-specific thresholds.
+3. Engineering repositories own their engineering task facts, test evidence, risk/issue records and engineering reviews.
+4. The programme's existing decision log, baseline, approvals, gate-closure records and acceptance process remain authoritative.
+5. Enterprise consumption of Community information is read-only and commit-pinned. It MUST NOT edit, approve, overwrite or reinterpret Community records as Enterprise authority.
+6. MMR findings and actions MUST NOT approve acceptance, award credit, change baselines, close/reopen gates, waive requirements or complete milestones.
 
-## 4. Core principles
+## 4. Review principles
 
-1. **Single source of truth.** Every decision, baseline, approval, gate, risk, issue, dependency, hazard, engineering task and acceptance has one canonical owner and record.
-2. **Reference, do not replicate.** MMR records identify and assess authoritative records; they do not copy mutable descriptions, status, ownership, approval or disposition into a competing register.
-3. **Evidence before assertion.** Material findings MUST cite evidence pinned to immutable revisions.
-4. **Authority stays local.** A review may recommend, escalate or request action. Only the authority named by the governing programme or engineering process may approve, accept, waive, close or rebaseline.
-5. **No credit effect.** MMR publication, validation, review outcome or action closure MUST NOT change task weights, progress, accepted credit or baseline.
-6. **Explicit uncertainty.** Missing, inaccessible, stale, conflicting or incomplete evidence MUST remain visible.
-7. **Independent records.** Community and Enterprise reviews MUST be separately configured, approved, stored and retained.
+A review MUST:
+- state its programme identity, period, reviewer and source cutoff;
+- distinguish observed facts, source-owner attestations, reviewer assessments and unresolved assumptions;
+- cite immutable source revisions for material findings;
+- preserve the maturity and authority of each source record;
+- expose stale, missing, inaccessible, contradictory and incomplete evidence;
+- assign an escalation to the authority that can decide it;
+- preserve a traceable history of approved review records and corrections.
 
-## 5. Review record
+A review SHOULD be proportionate to programme risk and activity. Cadence and thresholds are programme configuration, not universal defaults.
 
-Each review record MUST conform to `schemas/mmr-review.schema.json` and include:
+## 5. Review scope
 
-- unique review identifier within its programme;
-- programme identity and review period;
-- creation timestamp and schema version;
-- commit-pinned source references;
-- findings and their MMR assessments;
-- references to applicable risk, issue, dependency, gate, milestone and decision records;
-- action references or explicitly MMR-owned actions, where authorised;
-- escalations and review outcome;
-- approval reference or explicit pending/not-required disposition.
+A configured review may consider:
+- milestone and workstream progress;
+- delivery variance and schedule dependencies;
+- risk and issue exposure;
+- engineering and programme gate status;
+- decision dependencies and unresolved approvals;
+- evidence quality, completeness and freshness;
+- open actions and overdue follow-up;
+- cross-programme dependencies, where explicitly authorised.
 
-Approved records MUST be immutable. A correction MUST be made through a traceable amendment or superseding record; the original record and its approval evidence MUST remain discoverable.
+A review MUST NOT infer completion from a commit, merge, CI success, generated dashboard, task status label or AI summary alone. It MUST consult the owning acceptance and approval records where acceptance is relevant.
 
-## 6. Evidence and source references
+## 6. Evidence and canonical references
 
-Git-backed evidence MUST identify repository, full 40-character commit SHA and repository path. Branch names and mutable URLs alone are insufficient. CI evidence MUST identify the run and the source commit. External evidence MUST use a stable locator and identify its publisher, revision or retrieval timestamp, and integrity digest where available.
+Every material finding MUST reference one or more canonical source records or explicitly state why evidence is unavailable.
 
-A finding MUST reference at least one source in `source_ids`; every referenced ID MUST resolve to exactly one entry in the enclosing review's `sources` array. An assessment of `NOT_APPLICABLE` MUST include a rationale in `uncertainty` or the finding statement.
+A Git-backed source reference MUST include:
+- repository identity;
+- repository-relative path;
+- full 40-character commit SHA;
+- record type and record identifier, where the source has them;
+- source maturity as recorded at that pinned revision.
 
-Each source reference MUST declare its evidence state: `CURRENT`, `STALE`, `UNAVAILABLE`, `CONFLICTING` or `UNKNOWN`. A state is an MMR observation about retrievability/freshness, not a mutation of the source record's status or maturity.
+Branch names and mutable URLs MAY be included as navigation hints but MUST NOT be used as evidence pins.
 
-The MMR author MUST distinguish:
-- observed facts;
-- source-owner attestations;
-- reviewer assessments;
-- recommendations;
-- decisions made by an authorised human authority.
+A reference identifies the source; it does not copy the source's mutable status, owner, approval or description into MMR. Reviewers MAY record a concise assessment of what the pinned evidence means for the review, clearly labelled as an MMR assessment.
 
-A successful software check, simulation, AI assessment, completed checklist or merge MUST NOT be represented as physical safety validation, independent human review or programme acceptance unless the governing process explicitly says so and the required authority has recorded it.
+Where a source has no stable record ID, cite its path and commit and identify the relevant heading, row or section. Do not invent an ID.
 
-## 7. Findings and status vocabulary
+## 7. Source maturity and evidence quality
 
-Finding assessment values:
+The MMR vocabulary is:
+- `CURRENT`: source is available and within the configured freshness window.
+- `STALE`: source exists but is older than the configured freshness window.
+- `UNAVAILABLE`: source could not be retrieved or accessed.
+- `INCOMPLETE`: source is present but does not contain enough evidence for the finding.
+- `CONTRADICTORY`: authoritative sources disagree and the conflict is unresolved.
 
-- `ON_TRACK`: reviewed evidence supports the configured expectation.
-- `WATCH`: an emerging concern or uncertainty warrants monitoring.
-- `AT_RISK`: credible threat to an objective, milestone, gate or commitment.
-- `BLOCKED`: a specific dependency, decision, authority or condition prevents progress.
-- `INCOMPLETE`: required evidence is missing, inaccessible, stale or conflicting; a reliable assessment cannot be made.
-- `NOT_APPLICABLE`: the configured review scope explicitly excludes the item, with rationale.
+Source maturity (for example `PROPOSED`, `DRAFT`, `APPROVED`) is a separate field and MUST be copied faithfully from the pinned source. It is not replaced by the MMR evidence-quality state.
 
-These values describe the MMR assessment only. They MUST NOT be copied into canonical engineering or programme records as their official status.
+A review MUST NOT convert STALE, UNAVAILABLE, INCOMPLETE or CONTRADICTORY evidence into a pass. If material evidence is unresolved, the review outcome MUST disclose that limitation.
 
-A review outcome MUST be one of `SATISFACTORY`, `ATTENTION_REQUIRED`, `BLOCKED`, `INCOMPLETE` or `PENDING_APPROVAL`. A review outcome is not an approval, acceptance, gate closure, waiver or milestone completion.
+## 8. Risks, issues, dependencies and gates
 
-## 8. Risk, issue, dependency, hazard and gate references
+MMR MUST reference the canonical record owner:
+- Programme-level risks and issues remain in programme registers.
+- Engineering risks and issues remain in the owning engineering repository's canonical register.
+- Dependencies remain in the owning dependency map/register.
+- Safety hazards remain in the authoritative safety requirements and hazard records.
+- Gate state and closure remain in the programme's protected gate records and applicable engineering evidence.
 
-MMR MUST use the canonical register or record for each entity. Programme-level risks remain in programme-level risk registers; engineering-level risks remain in the owning engineering repository. A materialised risk may be linked to an issue, but the risk record MUST NOT be silently replaced or deleted.
-
-Safety hazards and safety requirements remain in their designated safety records. MMR may report evidence gaps and escalate them, but MUST NOT declare a hazard safe, accept residual risk, close a safety gate or substitute software evidence for required human/physical review.
-
-Gate status and closure remain controlled by the applicable programme gate-closure record and governing approval process. MMR MUST only report the source's state at the pinned revision.
+MMR MUST NOT create a parallel risk or issue register. It MUST NOT copy a source record's mutable status or approval state. A finding may state an MMR assessment (for example WATCH or ESCALATE), which is explicitly not the source record's status.
 
 ## 9. Actions
 
-Existing canonical action records MUST be reused and referenced wherever available. MMR MUST NOT create a duplicate action merely to provide a consolidated view.
+An action reference SHOULD point to an existing canonical action/task/issue record. The reference MUST include its owner, due date and status only as observed at the pinned source revision, not as an independently maintained copy.
 
-A programme MAY authorise MMR-owned actions in its configuration. Such actions MUST have a stable ID, accountable owner role or named owner, explicit due-date disposition (`KNOWN` with a date, `UNKNOWN`, or `NOT_APPLICABLE`), status and originating review. Completion evidence MUST be present when status is `COMPLETED`; it MUST NOT be represented as evidence of programme acceptance or gate closure. An MMR-owned action is a follow-up obligation only; it does not authorise changes to task scope, baseline, acceptance, credit or gate state.
+A programme MAY define an MMR-owned action location in its configuration. Until it does so, an MMR review MUST NOT silently create a new central action register. Every open MMR-owned action MUST have an accountable owner. An unknown due date MUST be represented explicitly as `null` with an explanatory note; it MUST NOT be fabricated.
 
-The authoritative action-record location and approving authority for each programme are OPEN until recorded in that programme's approved configuration. Until then, MMR may reference existing actions but MUST NOT establish a central action register.
+An MMR action is a request for follow-up, not approval to modify a baseline, engineering task, gate, acceptance result or decision record.
 
-## 10. Programme configuration
+## 10. Review outcomes and assessments
 
-Each programme MUST maintain its own configuration conforming to `schemas/mmr-program-config.schema.json`. It defines programme identity, review cadence, required source classes, authoritative record locations, approval route, retention policy and whether MMR-owned actions are permitted.
+The review outcome vocabulary is:
+- `ON_TRACK`: reviewed scope has no unresolved material exception based on available evidence.
+- `WATCH`: material concern requires monitoring or follow-up.
+- `ESCALATE`: a decision or intervention is required from an identified authority.
+- `INCOMPLETE`: evidence or review coverage is insufficient to support a reliable conclusion.
 
-Community and Enterprise MUST NOT share a mutable configuration, approval ledger, review register or action register. Enterprise public inputs MUST be pinned to exact Community repository commits and explicitly marked read-only.
+These are MMR outcomes only. They MUST NOT be mapped automatically to programme readiness, acceptance, gate status, credit or milestone completion.
 
-## 11. Review and approval
+## 11. Decisions, approvals and escalation
 
-The programme configuration MUST identify the review owner, required reviewers, approval authority and any independent-review requirements. The review author MUST NOT self-approve where the programme's governance requires independent approval.
+The MMR record contains an approval reference, not an approval grant. Approval requirements, approver identities, role eligibility and escalation destinations MUST be defined by the owning programme and remain consistent with its existing approval procedure.
 
-A review that awaits approval MUST remain `PENDING_APPROVAL`. Approval MUST reference the programme's canonical approval record and the exact immutable review revision. A review cannot approve itself.
+A reviewer MUST NOT claim independent review where the reviewer is also the implementation owner or where the programme's independence requirement is not met. AI-generated analysis is advisory and MUST NOT be represented as human approval.
 
-Approval requirements, reviewer roles, cadence, severity thresholds, retention duration and amendment mechanics are programme decisions; they MUST be recorded in the approved programme configuration or governing policy. They are OPEN in this common proposal until each programme supplies its configuration.
+Cross-programme decision references MUST be qualified, for example `PUB:D-133` and `ENT:ED-087`. Milestone identities MUST be programme-qualified, for example `kritva-program::V2-M4`; equal local IDs do not imply equal milestones.
 
-## 12. Validation requirements
+## 12. Record lifecycle and corrections
 
-A conforming implementation MUST validate:
-- JSON Schema Draft 2020-12 structure;
-- programme identity and unique review IDs within programme scope;
-- timestamp syntax and review-period ordering;
-- full commit SHA and repository/path requirements for Git evidence;
-- explicit evidence states and no implicit positive status;
-- references qualified by repository/programme where identifiers can collide;
-- accountable owner and due-date disposition for open MMR-owned actions;
-- approval references against the correct programme authority stream;
-- immutability and traceability of approved records.
+A submitted review record is a point-in-time report. An approved review record MUST NOT be silently overwritten. Corrections MUST be made through a new amendment or superseding review record that references the prior record and explains the correction.
 
-Schema validity MUST NOT be presented as validation of the truth, completeness or adequacy of a finding. Human review remains required under programme governance.
+The programme configuration MUST specify who may submit, review, approve, amend and supersede records, and the retention policy. These controls are OPEN until approved separately for each programme.
 
-## 13. Prohibited effects
+## 13. Data protection and public/private boundary
 
-MMR MUST NOT:
-- change or approve a baseline, task weight, credit or progress value;
-- accept engineering deliverables or close engineering tasks;
-- approve safety, security, design, procurement or release gates;
-- approve, amend or supersede decisions;
-- create waivers or alter sequencing exceptions;
-- edit source repositories or refresh pinned public inputs without the source owner's approved process;
-- convert unavailable or unverified evidence into PASS, COMPLETE or ACCEPTED.
+Community and Enterprise records MUST remain in their respective repositories and authority domains. Public MMR material MUST NOT expose Enterprise-only data, private infrastructure details, personal data or credentials.
 
-## 14. Versioning and compatibility
+Enterprise may reference public Community evidence using immutable public commits. Community records MUST NOT contain or depend on private Enterprise material.
 
-This proposal uses independent semantic versioning for the MMR standard, each schema contract and each programme configuration. The identifiers and versions are independent: the standard ID is `KSTD-GOV-006`, while the schema `$id` values identify their own artefacts. A schema change that removes or changes the meaning of a required field, enum or authority boundary is a breaking change and requires a major version. Additive optional fields may be minor changes. Clarifications that do not alter validation or meaning may be patch changes.
+## 14. Validation and conformance
 
-Every review record MUST declare its schema version. Programme configurations MUST declare the compatible standard/schema version. A migration MUST preserve old records and their original validation context.
+A conforming implementation MUST validate review records, source references, action references and programme configuration against the schemas published alongside this standard.
 
-## 15. Adoption and open decisions
+Validation MUST enable JSON Schema Draft 2020-12 format assertion for date-time and date values. Cross-field and referential checks that JSON Schema cannot express MUST be performed by the programme-level conformance checker.
 
-This document is PROPOSED and has no normative force until approved by the Owner of `kritva-standard`.
+Validation MUST check:
+- required fields, types, identifiers and timezone-aware timestamps;
+- period ordering and full commit SHA format;
+- programme identity and qualified cross-programme references;
+- unique review IDs within a programme;
+- evidence-quality and source-maturity separation;
+- owner presence for open MMR-owned actions;
+- approval-reference shape and programme ownership;
+- no branch-only evidence pin;
+- no automatic mutation of baseline, approval, gate or credit records.
 
-Open items before adoption:
-1. Confirm document ID `KSTD-GOV-006` under the governance roadmap; `KSTD-GOV-001` is already assigned to `GOVERNANCE.md`.
-2. Confirm Owner approval and any independent-review requirement for this standard.
-3. Confirm programme-specific approval roles, cadence, retention and severity thresholds.
-4. Confirm authoritative action-record home in Community and Enterprise before enabling MMR-owned actions.
-5. Confirm exact amendment/supersession mechanics and schema compatibility policy.
-6. Confirm pilot scope and exit criteria separately in each programme.
+Schema validity does not establish the truth of a finding, the adequacy of evidence, independent review or programme approval.
 
-## 16. Related artefacts
+## 15. Programme configuration requirements
 
-- `schemas/mmr-review.schema.json`
-- `schemas/mmr-source-ref.schema.json`
-- `schemas/mmr-action.schema.json`
-- `schemas/mmr-program-config.schema.json`
-- `templates/MMR_REPORT.template.md`
+Each programme configuration MUST declare:
+- canonical programme identity and repository;
+- standard and schema versions in use;
+- review cadence and reporting period rules;
+- configured scope and source repositories;
+- freshness policy;
+- review, approval and escalation authorities;
+- severity/threshold policy, if used;
+- canonical action-record policy and location, or an explicit statement that MMR-owned actions are disabled;
+- retention, amendment and supersession rules.
 
-All related artefacts are PROPOSED and MUST be reviewed together.
+Unresolved values MUST be marked OPEN. They MUST NOT be inferred from the other programme's configuration.
+
+## 16. Versioning and compatibility
+
+The standard and schemas use semantic versioning independently of programme release versions. A breaking schema or normative change requires a MAJOR version increment and migration guidance. Additive optional fields may use a MINOR increment. Editorial corrections that do not change meaning may use a PATCH increment.
+
+A programme MUST pin the exact standard/schema version it adopts. Updating a pin is a controlled programme change and does not retroactively alter approved historical reviews.
+
+## 17. Open decisions — not approved by this proposal
+
+| ID | Decision | State |
+|---|---|---|
+| MMR-OI-001 | Confirm formal document ID KSTD-GOV-006 and working designation MMR-001 | OPEN |
+| MMR-OI-002 | Community review cadence, authorities and escalation route | OPEN — programme owner |
+| MMR-OI-003 | Enterprise review cadence, authorities and escalation route | OPEN — Enterprise owner |
+| MMR-OI-004 | Canonical action-record home for each programme; MMR-owned actions remain disabled until approved | RESOLVED BY SEPARATE PROGRAMME DECISIONS: PUB:D-197 and ENT:ED-113 each locate the programme-local register at `v2/planning/mmr/actions.json`; no shared register |
+| MMR-OI-005 | Programme-specific freshness windows and severity thresholds | OPEN |
+| MMR-OI-006 | Retention, amendment and supersession controls for approved records | OPEN |
+| MMR-OI-007 | Whether particular review classes require an independent human reviewer | OPEN |
+| MMR-OI-008 | Adoption dates and pinned schema versions in both programmes | OPEN |
+
+## 18. Approval record
+
+| Field | Value |
+|---|---|
+| Document ID | KSTD-GOV-006 |
+| Version | 0.1.0 |
+| Status | DRAFT |
+| Owner / Approver | Dinesh Annayya (interim) |
+| Approval date | PENDING |
+| Approval commit | PENDING |
+
+**Approval statement:** This proposal is not an approved KRITVA standard until the Owner explicitly approves this version and records approval against the applicable repository commit. The Owner's confirmation of MMR-OI-001 establishes the document identifier and working designation only; it is not approval of this standard or resolution of MMR-OI-002 through MMR-OI-008.
+
+---
+
+**End of proposal**

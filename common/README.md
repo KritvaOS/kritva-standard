@@ -92,3 +92,14 @@ Original IDs stay valid as aliases.
 | CMN-OI-006 | Document header standard is PROPOSED, not approved. D-15 approves it as KSTD-GOV-003 with changes (KSTD document ID field, new copyright header); the revised text is not written |
 | CMN-OI-007 | Engineering Contract approval, new pin location and the pin check after the move (GOV-OI-003) |
 | CMN-OI-008 | CLOSED 2026-11-15: `VLSI/` renamed `vlsi/` by the Owner; path references in the VLSI documents and the repository docs updated |
+
+## 8. Management monitoring and review (PROPOSED)
+
+The MMR-001 implementation proposal is under `governance/`:
+
+- [MMR standard proposal](governance/MMR_STANDARD.md) — provisional document ID `KSTD-GOV-006` (subject to Owner confirmation; see existing proposed GOV-002 through GOV-005 aliases below).
+- [Schemas](governance/schemas/) — review record, canonical source reference, action reference and programme configuration (schema version 0.1.0).
+- [Report template](governance/templates/MMR_REPORT.template.md).
+- [Validation test plan](governance/MMR_VALIDATION_TESTS.md) and [non-authoritative examples](governance/examples/).
+
+All MMR materials are DRAFT. They do not approve programme configuration, authority, cadence, thresholds or action-register ownership. Community and Enterprise adoption requires separate programme decisions.

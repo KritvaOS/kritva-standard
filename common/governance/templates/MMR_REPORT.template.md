@@ -1,74 +1,71 @@
-# Monitoring and Management Review
+# Management Monitoring and Review
 
 Copyright (c) 2026 Kritva Robotics Private Limited.
 SPDX-License-Identifier: Apache-2.0
 
 | Field | Value |
 |---|---|
-| Review ID | `<programme-local-id>` |
-| Programme | `<kritva-program or kritva-enterprise-program>` |
-| Review period | `<start UTC> — <end UTC>` |
-| Record revision | `<full commit SHA>` |
-| Schema version | `0.1.0` |
-| Review state | `DRAFT / PENDING_APPROVAL / APPROVED` |
+| Review ID | `<programme-unique-id>` |
+| Programme | `<kritva-program OR kritva-enterprise-program>` |
+| Period | `<start> to <end>` |
+| Prepared at | `<timezone-aware timestamp>` |
+| Reviewer | `<identity and capacity>` |
+| Source cutoff | `<40-character commit SHA>` |
+| Standard/schema | `KSTD-GOV-006 (provisional) v0.1.0 / schema 0.1.0` |
+| Status | DRAFT |
 
-> This report is a review view. It does not replace canonical programme or engineering records and does not itself approve acceptance, close gates, change baselines or award credit.
+> This report is an MMR assessment only. It does not approve acceptance, award credit, change a baseline, close a gate or complete a milestone.
 
 ## 1. Executive outcome
 
-- Outcome: `<SATISFACTORY / ATTENTION_REQUIRED / BLOCKED / INCOMPLETE / PENDING_APPROVAL>`
-- Key observations:
-- Material evidence limitations:
-- Decisions or escalations requested:
+**Outcome:** `ON_TRACK / WATCH / ESCALATE / INCOMPLETE`
 
-## 2. Evidence coverage
+Summarise the review result, material exceptions and evidence limitations.
 
-| Source class | Canonical source reference | Pinned revision | Evidence state | Notes |
+## 2. Scope and source coverage
+
+| Source | Pinned commit | Record IDs / sections | Evidence state | Source maturity |
 |---|---|---|---|---|
-| Status | | | | |
-| Decisions | | | | |
-| Baseline / approvals | | | | |
-| Milestones | | | | |
-| Risks | | | | |
-| Issues | | | | |
-| Dependencies | | | | |
-| Hazards / gates | | | | |
-| Engineering reviews | | | | |
+| `<repo/path>` | `<40-char SHA>` | `<IDs>` | `CURRENT / STALE / UNAVAILABLE / INCOMPLETE / CONTRADICTORY` | `<as recorded>` |
 
-## 3. Findings
+## 3. Progress and milestone observations
 
-| Finding ID | Topic | MMR assessment | Source record references | Finding / uncertainty |
+Use programme-qualified milestone IDs. Link to canonical status and acceptance records. Do not infer acceptance from execution status.
+
+## 4. Findings
+
+| Finding ID | Topic | MMR assessment | Evidence refs | Limitation / uncertainty |
 |---|---|---|---|---|
-| | | | | |
+| `F-001` | `<topic>` | `OK / WATCH / ESCALATE / UNKNOWN` | `<source refs>` | `<none or explain>` |
 
-Assessments describe this review only. Do not copy them into source registers as canonical status.
+## 5. Risks, issues, dependencies and gates
 
-## 4. Actions and follow-up
+Reference canonical records only. Do not reproduce their mutable status or approval state as a second source of truth.
 
-| Action ID | Ownership type | Canonical action reference or approved MMR action | Owner | Due date / UNKNOWN | Status |
+| Type | Canonical ID | Repository/path | Pinned commit | MMR observation |
+|---|---|---|---|---|
+| `RISK / ISSUE / DEPENDENCY / GATE / HAZARD` | `<ID>` | `<path>` | `<SHA>` | `<assessment>` |
+
+## 6. Actions
+
+| Action ID | Canonical owner/location | Accountable owner | Due date | Observed status | Source ref |
 |---|---|---|---|---|---|
-| | | | | | |
+| `<ID>` | `<record or programme-approved MMR register>` | `<person/role>` | `<date or UNKNOWN>` | `<status>` | `<pinned ref>` |
 
-If the programme has not approved an MMR action-record home, use references to existing action records only.
+## 7. Escalations and decisions required
 
-## 5. Escalations
-
-| Escalation ID | Reason | Authority reference | Requested disposition | State |
+| Escalation | Decision authority | Reason | Evidence refs | Required by |
 |---|---|---|---|---|
-| | | | | |
+| `<ID>` | `<authority>` | `<reason>` | `<refs>` | `<date or UNKNOWN>` |
 
-## 6. Approval
+## 8. Approval reference
 
-- Approval state:
-- Canonical programme approval reference:
-- Approver role:
-- Approved timestamp:
-- Exact approved review revision:
+Link to the programme's existing approval record, pinned to its commit. Do not treat this report itself as approval.
 
-An approval must be recorded through the programme's canonical approval process. This report cannot approve itself.
+## 9. Limitations and next review
 
-## 7. Amendments and supersession
+Record unavailable sources, stale evidence, unresolved contradictions, assumptions and the next review period.
 
-- Supersedes review:
-- Amendment reason:
-- Original record retained at:
+## 10. Record lifecycle
+
+If this record corrects or supersedes an earlier approved review, identify the prior review ID and explain the change. Never silently overwrite an approved review.
