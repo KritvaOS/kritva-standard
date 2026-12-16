@@ -111,9 +111,9 @@ No status file or generator exists here. Execution is described in the roadmap. 
 | README structure | `python3 ../kritva-program/scripts/docs/check_readme.py README.md` | check | No | PASS means the implemented structural checks passed; it does not show the content is accurate |
 | Commit format | `python3 scripts/security/check_commit_format.py --range origin/main..HEAD` | check | No | Every commit in the range passes the Kritva commit format |
 | Commit messages | `python3 -m unittest discover -s tests/commit_message_check` and `python3 scripts/security/check_commit_messages.py --range origin/main..HEAD` | check | Yes (`commit-message-check`) | No AI-session trailer in any commit |
-| Copy integrity | `sha256sum` on a migrated file against the table in `common/README.md` | check | No | Hash equals the recorded value |
+| Recorded hashes | `python3 scripts/records/check_recorded_hashes.py` (every SHA-256 recorded in the Markdown files, including the tables in `common/README.md` and `common/tools/README.md`; `--list` prints the full values for `sha256sum -c`) | check | Yes (`recorded-hashes`) | Each recorded hash equals the SHA-256 of the file it names |
 
-Two workflows run on pull requests: `commit-message-check` and `secret-scan` (copies of the capability repositories' workflows, KOS-STD-014). No other CI workflow exists. Schema validation of the VLSI records is described in the VLSI index.
+Three workflows run on pull requests: `commit-message-check` and `secret-scan` (copies of the capability repositories' workflows, KOS-STD-014), and `recorded-hashes`, which runs the recorded-hash check and its tests. No other CI workflow exists. Schema validation of the VLSI records is described in the VLSI index.
 
 ## 12. Git Workflow and Review
 

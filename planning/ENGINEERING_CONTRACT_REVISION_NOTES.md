@@ -5,9 +5,11 @@
 | Document | Review notes and proposed revision for the Engineering Contract |
 | Status | PROPOSED (Task KOS-STD-004); not approved |
 | Owner | Dinesha Annayya (`dineshannayya`) |
-| Last Updated | 2026-11-16 |
+| Last Updated | 2026-12-15 |
 
-The authoritative DRAFT is `common/contract/ENGINEERING_CONTRACT.md` (SHA-256 `b57e24ba9771b0d1…`, equal to the copy pinned in kritva-core). It is unchanged. The proposed revision is [ENGINEERING_CONTRACT.proposed.md](ENGINEERING_CONTRACT.proposed.md) (SHA-256 `f46d0b34b1447887092c8c37f137906218ef43fd6245be9ac25ca0e09e4746e5`). Approving it replaces the DRAFT text, and the pin must then move (see Approval steps).
+The authoritative DRAFT is `common/contract/ENGINEERING_CONTRACT.md` (SHA-256 `b57e24ba9771b0d1…`, equal to the copy pinned in kritva-core). It is unchanged. The proposed revision is [ENGINEERING_CONTRACT.proposed.md](ENGINEERING_CONTRACT.proposed.md) (SHA-256 `6d24780de3538e99af963386dbf43c34c4076366321bccc3ed89cc5e45787ee6`). Approving it replaces the DRAFT text, and the pin must then move (see Approval steps).
+
+Corrected 2026-12-15: the SHA-256 first recorded here for the proposed revision (`f46d0b34…`) matched no committed version of the file; the value above is the file's SHA-256. `scripts/records/check_recorded_hashes.py` now checks every recorded hash in CI.
 
 ## Owner decisions applied (2026-11-16)
 

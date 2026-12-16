@@ -1,0 +1,34 @@
+# recorded-hashes.yml: every SHA-256 recorded in this repository's Markdown must equal the SHA-256 of the file it names.
+# A sha256sum -c over the hash records (common/README.md, common/tools/README.md, planning notes); see
+# scripts/records/check_recorded_hashes.py for what counts as a record.
+
+name: recorded-hashes
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-hashes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Test the recorded-hash checker
+        run: python3 -m unittest discover -s tests/recorded_hashes -v
+      - name: Check every recorded hash
+        run: python3 scripts/records/check_recorded_hashes.py
+      - name: Cross-check the full-length records with sha256sum -c
+        run: |
+          python3 scripts/records/check_recorded_hashes.py --list > "$RUNNER_TEMP/recorded.sha256"
+          test -s "$RUNNER_TEMP/recorded.sha256"
+          sha256sum -c --strict "$RUNNER_TEMP/recorded.sha256"
