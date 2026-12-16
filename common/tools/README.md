@@ -10,7 +10,7 @@ SPDX-License-Identifier: Apache-2.0
 | Version | 0.2.0 |
 | Status | DRAFT |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-11-15 |
+| Last Updated | 2026-12-16 |
 
 **Final decision, 2026-11-15: scripts needed for a local commit live inside the local folder of each repository. All program-level checks, including standard-conformance checks, live in kritva-program. kritva-standard holds no authoritative scripts. The copies in this folder are reference copies only; they are not authoritative and are due for removal once the setup is clean.**
 
@@ -18,12 +18,12 @@ Earlier the same day the Owner decided that the common scripts (`check_readme.py
 
 ## 1. Copied files (verbatim)
 
-All files are byte-for-byte copies. They have no copyright header and refer to `kritva-program` paths, as in the source.
+All files are byte-for-byte copies, except `readme/test_check_readme.py`, which was adapted to this repository's layout on 2026-12-16 (TLS-OI-002; the SHA-256 below is the adapted file's). They have no copyright header and the unadapted files refer to `kritva-program` paths, as in the source.
 
 | File here | Source | SHA-256 |
 |---|---|---|
 | [readme/check_readme.py](readme/check_readme.py) | kritva-program scripts/docs/ | `ed2b3b4e924ecae3b7d437a2a2683db9a0deb7316b650d145e933e72c541bd84` |
-| [readme/test_check_readme.py](readme/test_check_readme.py) | kritva-program tests/ | `d4472495bb009fe89e7c7bb4c6cc9a30af7b65d8adbedd8e8e212b5a689b7fc7` |
+| [readme/test_check_readme.py](readme/test_check_readme.py) | kritva-program tests/ (copied with SHA-256 `d4472495bb00…`; paths adapted 2026-12-16, TLS-OI-002) | `17f044fab20812c79c45e90b3230460ae4541a79d5b9728cf5b7af3d9cfb7c5b` |
 | [commit/check_commit_format.py](commit/check_commit_format.py) | kritva-program scripts/security/ | `aec47664e4bb65336d19bd5f4614c0877d1f09b2ed0e8876b96e859848df0a5d` |
 | [commit/check_commit_messages.py](commit/check_commit_messages.py) | kritva-program scripts/security/ | `4bf75f3dcb032cbee4eb93d734efcdaf6ff58bcf5e7264d660d93b83e95c911d` |
 | [commit/test_check_commit_messages.py](commit/test_check_commit_messages.py) | kritva-program tests/commit_message_check/ | `7f185860d0053f079875dea75304b298471c8c56a77673dd1e6793b14469ac74` |
@@ -58,7 +58,7 @@ Copies in kritva-mind, kritva-motion and kritva-skill were not inspected.
 ## 4. Cautions
 
 1. **No repository uses these copies yet.** Repository Makefiles and CI call their own local copies. Switching them is a separate change in each repository.
-2. **Copied tests do not run at the new location.** They set their import path relative to their old repository layout (for example `scripts/docs`, `scripts/security`). They are kept verbatim for traceability. They need a path adaptation before use.
+2. **Copied tests and the new location.** The copied tests set their import path relative to their old repository layout (for example `scripts/docs`, `scripts/security`). Run from their own folder (`python3 -m unittest discover -s common/tools/<folder>`) the commit and contract tests pass unchanged, because the folder itself is on the import path. The README checker test also checked the source repository's own README and standard files; on 2026-12-16 its paths were changed to this repository's README and `common/readme/` (TLS-OI-002). The `self-validation` workflow runs all three.
 3. **The README checker applied to this repository's new README fails.** It reports missing sections (milestones, tasks and acceptance, status reporting, validation, safety and security, release, ownership, related repositories). The README standard assumes a full 18-topic README. Whether `kritva-standard`, as a documentation repository, follows all topics or records an exception under section 12 of the standard is open.
 4. **Copyright wording.** The source scripts that carry headers say `Copyright (c) 2026 KritvaOS`. The copies here have no header. Adding the `Kritva Robotics Private Limited` header changes the file hashes and so needs its own recorded step.
 
@@ -67,7 +67,7 @@ Copies in kritva-mind, kritva-motion and kritva-skill were not inspected.
 | ID | Item |
 |---|---|
 | TLS-OI-001 | Choose the canonical `check_source_headers.py` base, change the required copyright text to `Kritva Robotics Private Limited`, and update the header lint configuration in core and community together with their headers |
-| TLS-OI-002 | Adapt the copied tests to the new layout and run them |
+| TLS-OI-002 | Adapt the copied tests to the new layout and run them. 2026-12-16: the README checker test adapted and all three copied tests run in the `self-validation` workflow (fix proposed for audit finding KCI-STD-05; not yet reviewed by the Owner) |
 | TLS-OI-003 | Add headers to the copied scripts (public header from GOVERNANCE.md section 8) |
 | TLS-OI-004 | Decide how repositories consume the tools (vendored copy, submodule or fetch), and when each repository's local copy is removed |
 | TLS-OI-005 | Inspect the copies in kritva-mind, kritva-motion and kritva-skill and compare with the base |

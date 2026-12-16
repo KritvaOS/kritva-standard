@@ -73,6 +73,7 @@ The standards are Markdown, YAML and JSON. No build is needed. The README checke
 | Tool | Purpose | Version | Check |
 |---|---|---|---|
 | Python 3 | Run the README checker | Not pinned (3.12 was used for the last run) | `python3 --version` |
+| jsonschema, rfc3339-validator, pytest | Test-only packages for the schema check and the whole-repository test run | Exact versions in [scripts/records/requirements-ci.txt](scripts/records/requirements-ci.txt) | `python3 -m pip install -r scripts/records/requirements-ci.txt` |
 
 | Command | Effect | Needs | Preview |
 |---|---|---|---|
@@ -111,9 +112,11 @@ No status file or generator exists here. Execution is described in the roadmap. 
 | README structure | `python3 ../kritva-program/scripts/docs/check_readme.py README.md` | check | No | PASS means the implemented structural checks passed; it does not show the content is accurate |
 | Commit format | `python3 scripts/security/check_commit_format.py --range origin/main..HEAD` | check | No | Every commit in the range passes the Kritva commit format |
 | Commit messages | `python3 -m unittest discover -s tests/commit_message_check` and `python3 scripts/security/check_commit_messages.py --range origin/main..HEAD` | check | Yes (`commit-message-check`) | No AI-session trailer in any commit |
+| Schemas and examples | `python3 scripts/records/check_schemas.py` (every `*.schema.json` is a valid Draft 2020-12 schema with a unique `$id` and resolvable `$ref`s; every `examples/*.example.json` is valid against its schema with date-time format assertion on) | check | Yes (`self-validation`) | 0 problems; exit 2 if the pinned packages are missing |
+| Whole-repository tests | `python3 -m pytest` (`tests/`, `scripts/security/`, and the reference copies in `common/tools/`) | check | Yes (`self-validation`) | All pass |
 | Recorded hashes | `python3 scripts/records/check_recorded_hashes.py` (every SHA-256 recorded in the Markdown files, including the tables in `common/README.md` and `common/tools/README.md`; `--list` prints the full values for `sha256sum -c`) | check | Yes (`recorded-hashes`) | Each recorded hash equals the SHA-256 of the file it names |
 
-Three workflows run on pull requests: `commit-message-check` and `secret-scan` (copies of the capability repositories' workflows, KOS-STD-014), and `recorded-hashes`, which runs the recorded-hash check and its tests. No other CI workflow exists. Schema validation of the VLSI records is described in the VLSI index.
+Four workflows run on pull requests: `commit-message-check` and `secret-scan` (copies of the capability repositories' workflows, KOS-STD-014), `recorded-hashes`, which runs the recorded-hash check and its tests, and `self-validation`, which runs the schema and example check, the whole-repository test run and a check that no Python bytecode is tracked. No other CI workflow exists. Schema validation of the VLSI records is described in the VLSI index.
 
 ## 12. Git Workflow and Review
 

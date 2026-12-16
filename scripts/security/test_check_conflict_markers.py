@@ -15,4 +15,5 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_on("Title\n=======\n\ntext\n"), 0)
     def test_clean_passes(self):
         self.assertEqual(self.run_on("nothing here\n"), 0)
-unittest.main()
+if __name__ == "__main__":
+    unittest.main()

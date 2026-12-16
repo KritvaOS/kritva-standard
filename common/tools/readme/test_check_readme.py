@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Tests for scripts/docs/check_readme.py and the README standard files (D-055)."""
+"""Tests for scripts/docs/check_readme.py and the README standard files (D-055).
+
+Adapted to the kritva-standard layout (TLS-OI-002): the checker is beside this file, the README
+standard set is in common/readme/, and the repository checks run on this repository's README.
+"""
 import subprocess, sys, tempfile, unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts" / "docs"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_readme as C  # noqa: E402
 
 FIELDS = "".join(f"| {f} | value |\n" for f in C.FIELDS)
@@ -63,16 +67,16 @@ class CheckReadme(unittest.TestCase):
 
 
 class Repository(unittest.TestCase):
-    def test_program_readme_passes(self):
+    def test_repository_readme_passes(self):
         self.assertEqual(C.check(ROOT / "README.md", ROOT), [])
 
     def test_cli_exit_codes(self):
-        run = lambda *a: subprocess.run([sys.executable, str(ROOT / "scripts/docs/check_readme.py"), *a], capture_output=True, text=True)
+        run = lambda *a: subprocess.run([sys.executable, str(ROOT / "common/tools/readme/check_readme.py"), *a], capture_output=True, text=True)
         self.assertEqual(run(str(ROOT / "README.md")).returncode, 0)
         self.assertEqual(run(str(ROOT / "nope.md")).returncode, 1)
 
     def test_standard_files_exist_and_link_each_other(self):
-        d = ROOT / "v2/planning/standards"
+        d = ROOT / "common/readme"
         names = ["README_STANDARD.md", "README_TEMPLATE_PUBLIC.md", "README_TEMPLATE_PRIVATE.md", "DOCUMENT_HEADER_STANDARD.md",
                  "README_REVIEW_CHECKLIST.md", "README_MIGRATION_PLAN.md"]
         for n in names:
@@ -83,7 +87,7 @@ class Repository(unittest.TestCase):
 
     def test_templates_carry_every_metadata_field(self):
         for n in ("README_TEMPLATE_PUBLIC.md", "README_TEMPLATE_PRIVATE.md"):
-            t = (ROOT / "v2/planning/standards" / n).read_text(encoding="utf-8")
+            t = (ROOT / "common/readme" / n).read_text(encoding="utf-8")
             for f in C.FIELDS:
                 self.assertIn(f"| {f} |", t, f"{n}: {f}")
 
