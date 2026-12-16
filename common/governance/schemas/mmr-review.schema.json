@@ -246,30 +246,20 @@
           ]
         },
         "approval_ref": {
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string",
+          "minLength": 1
         },
         "approved_at": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "format": "date-time"
         },
         "approved_revision": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "pattern": "^[0-9a-f]{40}$"
         },
         "approver_role": {
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -330,6 +320,73 @@
               "approved_revision",
               "approver_role"
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_outcome": {
+            "const": "PENDING_APPROVAL"
+          }
+        },
+        "required": [
+          "review_outcome"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "PENDING"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_outcome": {
+            "enum": [
+              "SATISFACTORY",
+              "ATTENTION_REQUIRED",
+              "BLOCKED",
+              "INCOMPLETE"
+            ]
+          }
+        },
+        "required": [
+          "review_outcome"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "APPROVED",
+                  "NOT_REQUIRED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "findings": {
+          "items": {
+            "properties": {
+              "source_ids": {
+                "minItems": 1
+              }
+            }
           }
         }
       }

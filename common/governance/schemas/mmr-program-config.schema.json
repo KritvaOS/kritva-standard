@@ -28,11 +28,10 @@
       ]
     },
     "standard_id": {
-      "const": "KSTD-GOV-001"
+      "const": "KSTD-GOV-006"
     },
     "standard_version": {
-      "type": "string",
-      "pattern": "^0\\.1\\.0$"
+      "const": "0.1.0"
     },
     "review_cadence": {
       "type": "object",

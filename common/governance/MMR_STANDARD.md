@@ -5,13 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 | Field | Value |
 |---|---|
-| Document ID | KSTD-GOV-001 (PROPOSED; identifier confirmation OPEN) |
+| Document ID | KSTD-GOV-006 (PROPOSED; provisional identifier, Owner confirmation OPEN) |
 | Repository | `KritvaOS/kritva-standard` |
 | Version | 0.1.0 |
 | Status | PROPOSED — not approved |
 | Classification | PUBLIC |
-| Owner / Approver | Owner of kritva-standard (interim) |
-| Last Updated | 2026-12-05 |
+| Owner / Approver | Dinesh Annayya (`dineshannayya`) — Owner / sole interim approver |
+| Last Updated | 2026-12-16 |
 | Approval | PENDING |
 
 > This proposal defines a common review and reporting method. It does not approve a programme, create authority, change a baseline, accept engineering work, close a gate or award credit. AI-generated content is advisory.
@@ -68,6 +68,8 @@ Approved records MUST be immutable. A correction MUST be made through a traceabl
 
 Git-backed evidence MUST identify repository, full 40-character commit SHA and repository path. Branch names and mutable URLs alone are insufficient. CI evidence MUST identify the run and the source commit. External evidence MUST use a stable locator and identify its publisher, revision or retrieval timestamp, and integrity digest where available.
 
+A finding MUST reference at least one source in `source_ids`; every referenced ID MUST resolve to exactly one entry in the enclosing review's `sources` array. An assessment of `NOT_APPLICABLE` MUST include a rationale in `uncertainty` or the finding statement.
+
 Each source reference MUST declare its evidence state: `CURRENT`, `STALE`, `UNAVAILABLE`, `CONFLICTING` or `UNKNOWN`. A state is an MMR observation about retrievability/freshness, not a mutation of the source record's status or maturity.
 
 The MMR author MUST distinguish:
@@ -106,7 +108,7 @@ Gate status and closure remain controlled by the applicable programme gate-closu
 
 Existing canonical action records MUST be reused and referenced wherever available. MMR MUST NOT create a duplicate action merely to provide a consolidated view.
 
-A programme MAY authorise MMR-owned actions in its configuration. Such actions MUST have a stable ID, accountable owner role or named owner, explicit due date or explicit `UNKNOWN`, status, originating review and completion evidence. An MMR-owned action is a follow-up obligation only; it does not authorise changes to task scope, baseline, acceptance, credit or gate state.
+A programme MAY authorise MMR-owned actions in its configuration. Such actions MUST have a stable ID, accountable owner role or named owner, explicit due-date disposition (`KNOWN` with a date, `UNKNOWN`, or `NOT_APPLICABLE`), status and originating review. Completion evidence MUST be present when status is `COMPLETED`; it MUST NOT be represented as evidence of programme acceptance or gate closure. An MMR-owned action is a follow-up obligation only; it does not authorise changes to task scope, baseline, acceptance, credit or gate state.
 
 The authoritative action-record location and approving authority for each programme are OPEN until recorded in that programme's approved configuration. Until then, MMR may reference existing actions but MUST NOT establish a central action register.
 
@@ -152,7 +154,7 @@ MMR MUST NOT:
 
 ## 14. Versioning and compatibility
 
-This proposal uses independent semantic versioning for the MMR standard and schemas. A schema change that removes or changes the meaning of a required field, enum or authority boundary is a breaking change and requires a major version. Additive optional fields may be minor changes. Clarifications that do not alter validation or meaning may be patch changes.
+This proposal uses independent semantic versioning for the MMR standard, each schema contract and each programme configuration. The identifiers and versions are independent: the standard ID is `KSTD-GOV-006`, while the schema `$id` values identify their own artefacts. A schema change that removes or changes the meaning of a required field, enum or authority boundary is a breaking change and requires a major version. Additive optional fields may be minor changes. Clarifications that do not alter validation or meaning may be patch changes.
 
 Every review record MUST declare its schema version. Programme configurations MUST declare the compatible standard/schema version. A migration MUST preserve old records and their original validation context.
 
@@ -161,7 +163,7 @@ Every review record MUST declare its schema version. Programme configurations MU
 This document is PROPOSED and has no normative force until approved by the Owner of `kritva-standard`.
 
 Open items before adoption:
-1. Confirm document ID `KSTD-GOV-001` under the governance roadmap.
+1. Confirm document ID `KSTD-GOV-006` under the governance roadmap; `KSTD-GOV-001` is already assigned to `GOVERNANCE.md`.
 2. Confirm Owner approval and any independent-review requirement for this standard.
 3. Confirm programme-specific approval roles, cadence, retention and severity thresholds.
 4. Confirm authoritative action-record home in Community and Enterprise before enabling MMR-owned actions.

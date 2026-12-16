@@ -162,6 +162,47 @@
           "record_id"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_kind": {
+            "const": "GITHUB_PR"
+          }
+        },
+        "required": [
+          "source_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "path": {
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/pull/[1-9][0-9]*(?:#[A-Za-z0-9_.-]+)?$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_kind": {
+            "const": "CI_RUN"
+          }
+        },
+        "required": [
+          "source_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "record_id"
+        ],
+        "properties": {
+          "path": {
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/actions/runs/[1-9][0-9]*$"
+          }
+        }
+      }
     }
   ]
 }

@@ -192,6 +192,94 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "COMPLETED"
+          },
+          "ownership": {
+            "const": "MMR_OWNED"
+          }
+        },
+        "required": [
+          "status",
+          "ownership"
+        ]
+      },
+      "then": {
+        "required": [
+          "completion_evidence"
+        ],
+        "properties": {
+          "completion_evidence": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "OPEN",
+              "IN_PROGRESS",
+              "BLOCKED"
+            ]
+          },
+          "ownership": {
+            "const": "MMR_OWNED"
+          }
+        },
+        "required": [
+          "status",
+          "ownership"
+        ]
+      },
+      "then": {
+        "required": [
+          "owner",
+          "due_date_state"
+        ],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ownership": {
+            "const": "EXTERNAL_CANONICAL"
+          }
+        },
+        "required": [
+          "ownership"
+        ]
+      },
+      "then": {
+        "properties": {
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "due_date_state": {
+            "enum": [
+              "KNOWN",
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ]
+          }
+        }
+      }
     }
   ]
 }
