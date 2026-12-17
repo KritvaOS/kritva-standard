@@ -1,0 +1,7 @@
+# Test-only packages for the self-validation workflow (.github/workflows/self-validation.yml).
+# Nothing in this repository needs them at run time. Exact versions so a result does not depend on
+# whichever release is current; rfc3339-validator is what gives jsonschema its date-time format
+# checker, without which a timestamp with no timezone passes silently.
+jsonschema==4.26.0
+rfc3339-validator==0.1.4
+pytest==9.2.0

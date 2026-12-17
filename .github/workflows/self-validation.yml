@@ -1,0 +1,37 @@
+# self-validation.yml: the repository checks its own schemas, examples and tests.
+# Every *.schema.json is a valid Draft 2020-12 schema with a unique $id and resolvable $refs; every
+# examples/*.example.json is valid against its schema with format assertion on (scripts/records/check_schemas.py);
+# the whole-repository pytest run (tests/, scripts/, the reference copies in common/tools/) passes;
+# and no Python bytecode is tracked. Recorded hashes are checked by recorded-hashes.yml.
+
+name: self-validation
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  self-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Install the pinned test-only packages
+        run: python3 -m pip install --disable-pip-version-check -r scripts/records/requirements-ci.txt
+      - name: No tracked Python bytecode
+        run: |
+          tracked="$(git ls-files -- '*.pyc' '*.pyo' '*/__pycache__/*')"
+          if [ -n "$tracked" ]; then echo "tracked bytecode:"; echo "$tracked"; exit 1; fi
+      - name: Schemas and examples
+        run: python3 scripts/records/check_schemas.py
+      - name: Whole-repository test run
+        run: python3 -m pytest -p no:cacheprovider -rs
