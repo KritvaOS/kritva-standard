@@ -50,13 +50,13 @@ Reference canonical records only. Do not reproduce their mutable status or appro
 
 | Action ID | Canonical owner/location | Accountable owner | Due date | Observed status | Source ref |
 |---|---|---|---|---|---|
-| `<ID>` | `<record or programme-approved MMR register>` | `<person/role>` | `<date or UNKNOWN>` | `<status>` | `<pinned ref>` |
+| `<ID>` | `<record or programme-approved MMR register>` | `<person/role>` | `<date, or null with a note why it is unknown>` | `<status>` | `<pinned ref>` |
 
 ## 7. Escalations and decisions required
 
 | Escalation | Decision authority | Reason | Evidence refs | Required by |
 |---|---|---|---|---|
-| `<ID>` | `<authority>` | `<reason>` | `<refs>` | `<date or UNKNOWN>` |
+| `<ID>` | `<authority>` | `<reason>` | `<refs>` | `<date, or null with a note why it is unknown>` |
 
 ## 8. Approval reference
 

@@ -11,7 +11,7 @@ SPDX-License-Identifier: Apache-2.0
 | Status | DRAFT — proposed for Owner review |
 | Classification | PUBLIC |
 | Owner / Approver | Dinesh Annayya (interim; not independent) |
-| Last Updated | 2026-12-05 |
+| Last Updated | 2026-12-16 |
 | Approval | PENDING |
 
 > This proposal defines a reusable management monitoring and review method. It is not approved, does not create programme authority, and does not authorise changes to any programme or engineering record.
@@ -152,6 +152,8 @@ Enterprise may reference public Community evidence using immutable public commit
 A conforming implementation MUST validate review records, source references, action references and programme configuration against the schemas published alongside this standard.
 
 Validation MUST enable JSON Schema Draft 2020-12 format assertion for date-time and date values. Cross-field and referential checks that JSON Schema cannot express MUST be performed by the programme-level conformance checker.
+
+Note (informative): format assertion depends on the validator's installed format checkers. With the Python `jsonschema` package, `date` is asserted as installed, but `date-time` is asserted only when the optional `rfc3339-validator` package is also installed; without it a timestamp with no timezone is accepted silently. A run that cannot assert `date-time` does not meet this section. `jsonschema` 4.26.0 with `rfc3339-validator` 0.1.4 asserts both formats (checked 2026-12-16 against the examples published with this standard). A programme's conformance checker should pin the validator and format-checker versions it uses, so that a result does not depend on the environment it runs in.
 
 Validation MUST check:
 - required fields, types, identifiers and timezone-aware timestamps;

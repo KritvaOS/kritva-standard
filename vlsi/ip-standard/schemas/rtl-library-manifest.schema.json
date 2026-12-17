@@ -1,7 +1,7 @@
 
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/VLSI/ip-standard/schemas/rtl-library-manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/KritvaOS/kritva-standard/main/vlsi/ip-standard/schemas/rtl-library-manifest.schema.json",
   "title": "KRITVA Approved RTL Library Manifest",
   "description": "Machine-readable manifest of approved RTL library modules. This manifest is the sole technology boundary for technology-dependent RTL in KRITVA IP. It does not identify or authorize unlisted technology-specific cells.",
   "type": "object",
