@@ -10,7 +10,7 @@ SPDX-License-Identifier: Apache-2.0
 | Version | 0.2.0 |
 | Status | DRAFT |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-12-16 |
+| Last Updated | 2026-12-18 |
 
 **Final decision, 2026-11-15: scripts needed for a local commit live inside the local folder of each repository. All program-level checks, including standard-conformance checks, live in kritva-program. kritva-standard holds no authoritative scripts. The copies in this folder are reference copies only; they are not authoritative and are due for removal once the setup is clean.**
 
@@ -27,7 +27,7 @@ All files are byte-for-byte copies, except `readme/test_check_readme.py`, which 
 | [commit/check_commit_format.py](commit/check_commit_format.py) | kritva-program scripts/security/ | `aec47664e4bb65336d19bd5f4614c0877d1f09b2ed0e8876b96e859848df0a5d` |
 | [commit/check_commit_messages.py](commit/check_commit_messages.py) | kritva-program scripts/security/ | `4bf75f3dcb032cbee4eb93d734efcdaf6ff58bcf5e7264d660d93b83e95c911d` |
 | [commit/test_check_commit_messages.py](commit/test_check_commit_messages.py) | kritva-program tests/commit_message_check/ | `7f185860d0053f079875dea75304b298471c8c56a77673dd1e6793b14469ac74` |
-| [gate/pr_gate.py](gate/pr_gate.py) | kritva-program scripts/pipeline/ (identical to kritva-sense) | `ec80b1e300a7b3c768e693c2dd5c15f0497a7f9240531b5f8fdb158f271e9cae` |
+| [gate/pr_gate.py](gate/pr_gate.py) | kritva-program scripts/pipeline/ (identical to kritva-sense; re-copied 2026-12-18 after kritva-program PR #312, earlier copy SHA-256 `ec80b1e300a7…`) | `3a4caccde3728b05da1d01e270371a40cd52998a5fe2f0ae79e2ccf78da91f04` |
 | [status/progress_report.py](status/progress_report.py) | kritva-core scripts/ (identical in core, sense, community) | `c856a24c3503b1a84015442c99719c154805251a9c462d87d24a09effc7215a2` |
 | [contract/check_contract_pin.py](contract/check_contract_pin.py) | kritva-core scripts/contract/ | `e29c84c78e6f741a066fc26f39a4acc57b10b24aa189c05eceef0ae5f31c1a4f` |
 | [contract/test_check_contract_pin.py](contract/test_check_contract_pin.py) | kritva-core scripts/contract/ | `cf66fcea521ded2e3c5fe94962d338af541b43387f4a9b7f387b7cfced309860` |
