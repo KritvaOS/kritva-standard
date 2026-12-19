@@ -51,7 +51,7 @@ Each file is a byte-for-byte copy of its source. No text, link, ID or status was
 
 **Changed after copying (2026-12-19).** In the acceptance standard, the `Relation to D-023` line (line 5) was replaced by the Owner's interim authority rule (Owner decision Q-OD-01, 2026-12-19): the approved acceptance standard controls; the Engineering Contract remains DRAFT with no independent normative effect until explicitly approved by the Owner, and its pin establishes document identity only. The SHA-256 above is that of the changed file; the copied text's hash was `449912dc…`. Nothing else in it changed.
 
-The acceptance standard carries the commit format (section 4), test gates, tags, definition of done and required files. The Engineering Contract's own text says it controls over the acceptance standard where they differ; that statement has no effect while the contract is DRAFT. By Owner decision Q-OD-01 (2026-12-19) the approved acceptance standard controls until the contract is separately approved by the Owner.
+The acceptance standard carries the commit format (section 4), test gates, tags, definition of done and required files. The Engineering Contract's own text says it controls over the acceptance standard where they differ; under Owner decision Q-OD-01 (2026-12-19), that statement has no normative effect while the contract remains DRAFT. The approved acceptance standard controls until the contract is separately approved by the Owner.
 
 ## 3. Not moved
 
