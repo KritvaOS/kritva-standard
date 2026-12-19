@@ -44,7 +44,7 @@ Not applicable as a software architecture. The intended domain layout, document 
 | [common/README.md](common/README.md) | REFERENCE (index), DRAFT | Which common specifications were migrated and from where |
 | [common/readme/README_STANDARD.md](common/readme/README_STANDARD.md) | AUTHORITATIVE for README layout, APPROVED per its own status line | How every repository README is structured |
 | [common/acceptance/ACCEPTANCE_STANDARD.md](common/acceptance/ACCEPTANCE_STANDARD.md) | AUTHORITATIVE for acceptance, commit format, test gates and tags, APPROVED per its own status line | What makes work accepted and how commits are written |
-| [common/contract/ENGINEERING_CONTRACT.md](common/contract/ENGINEERING_CONTRACT.md) | AUTHORITATIVE role for lifecycle, branch, commit and tag rules, DRAFT for owner approval | The controlling engineering convention |
+| [common/contract/ENGINEERING_CONTRACT.md](common/contract/ENGINEERING_CONTRACT.md) | DRAFT for owner approval; no independent normative effect until approved (Owner decision Q-OD-01, 2026-12-19) | Proposed engineering convention; the acceptance standard controls meanwhile |
 | [vlsi/README.md](vlsi/README.md) | AUTHORITATIVE for the VLSI domain index, DRAFT | VLSI standards, IP source categories and boundaries |
 
 A label names a role, not an approval. Each migrated document keeps the status it declares for itself.

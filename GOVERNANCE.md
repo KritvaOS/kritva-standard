@@ -11,7 +11,7 @@ Copyright (c) Kritva Robotics Private Limited.
 | Status | DRAFT |
 | Classification | PUBLIC |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-12-03 |
+| Last Updated | 2026-12-19 |
 
 > **Status notice:** This document is DRAFT. It becomes normative only after explicit approval by the authorized KRITVA owner. It records existing owner decisions and proposes governance for the standards in this repository. Items marked PROPOSED are not decisions.
 
@@ -121,7 +121,7 @@ Evidence claims name the exact commit and result, and their scope. Software chec
 |---|---|---|
 | GOV-OI-001 | Approval authority and roles. A-D03 (Owner-approved 2026-12-03) confirms Dinesh remains the sole interim approver, no delegation is approved, and role labels do not confer approval authority. | CLOSED — disposition recorded; no delegation matrix is in force |
 | GOV-OI-002 | Rollout of the `Kritva Robotics Private Limited` wording, including header-lint configuration in other repositories. The execution plan in `planning/COPYRIGHT_ROLLOUT_PLAN.md` is approved under A-D06 (2026-12-03). | OPEN — rollout execution and verification remain outstanding |
-| GOV-OI-003 | Approval and pin of the Engineering Contract (D-023), now copied to `common/contract/`. The contract is intended to control over the acceptance standard only where their engineering requirements overlap; it remains DRAFT and has no normative effect until separately approved and pinned. Proposal P-1 in `planning/PROPOSALS_FOR_KRITVA_PROGRAM.md` is not approved. | OPEN — Owner approval and immutable pin remain outstanding |
+| GOV-OI-003 | Approval and pin of the Engineering Contract (D-023), now copied to `common/contract/`. Interim authority decided by Owner decision Q-OD-01 (2026-12-19): the approved acceptance standard is the controlling engineering governance and acceptance document; the contract remains DRAFT and has no independent normative effect until explicitly approved by the Owner; the existing pin establishes document identity only, not approval; requirements not covered by the acceptance standard remain unresolved. Proposal P-1 in `planning/PROPOSALS_FOR_KRITVA_PROGRAM.md` and the proposed contract revision in `planning/` are not approved. | OPEN — interim authority decided 2026-12-19; separate Owner review of the contract for possible approval or revision remains outstanding |
 | GOV-OI-004 | Pointer notices and cleanup of old copies in `kritva-program` and `kritva-core` (copies here are authoritative from 2026-11-15). Sequence approved under D-15: pointer banners, README link updates, then removal after one green check cycle. | OPEN — sequence approved; execution and verification remain outstanding |
 | GOV-OI-005 | Controlled list of decision-type names used across policies and templates. A-D03 confirms the need for a controlled vocabulary but does not approve a vocabulary or taxonomy. | OPEN — prepare a proposal and submit it for Owner review |
 
