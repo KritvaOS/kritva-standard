@@ -10,7 +10,7 @@ SPDX-License-Identifier: Apache-2.0
 | Version | 0.3.0 |
 | Status | DRAFT |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-11-15 |
+| Last Updated | 2026-12-19 |
 
 This folder holds specifications and formats that apply to every KritvaOS repository. They move here from `kritva-program` and `kritva-core` under Owner decisions recorded in chat on 2026-11-14 and 2026-11-15. This note does not approve any document and does not change the approval status that each copied document declares for itself.
 
@@ -40,7 +40,7 @@ Each file is a byte-for-byte copy of its source. No text, link, ID or status was
 | [readme/README_TEMPLATE_PRIVATE.md](readme/README_TEMPLATE_PRIVATE.md) | same | none | per file | `210a1dabcef1a88df6477bbd5a125c97c9a681c4452ea0554fdb5d9c9e7d9cd3` |
 | [readme/README_MIGRATION_PLAN.md](readme/README_MIGRATION_PLAN.md) | same | none | per file | `16b6d8f6e9862aeb128944346b982deaaa00590ae4a76a2b9a87a366e02d45ec` |
 | [readme/DOCUMENT_HEADER_STANDARD.md](readme/DOCUMENT_HEADER_STANDARD.md) | same | KOS-STD-DOCHDR | PROPOSED (D-055, D-056) | `5e1238f753e4e8f0b68025d38bf130df5b66ede6587e2f3f61fb1f92a0e01e57` |
-| [acceptance/ACCEPTANCE_STANDARD.md](acceptance/ACCEPTANCE_STANDARD.md) | kritva-program v2/planning/ | none | APPROVED (D-080, D-047, D-053) | `449912dcd10a49093ab0ea2db066b1c98449ad2db26c6478128c9836ff1d3094` |
+| [acceptance/ACCEPTANCE_STANDARD.md](acceptance/ACCEPTANCE_STANDARD.md) | kritva-program v2/planning/ | none | APPROVED (D-080, D-047, D-053); controlling (Owner decision Q-OD-01, 2026-12-19) | `1134c727596bdb1af239ebb4c96f17dcb77c7f6766b88d6db56379a65bf9ec18` |
 | [acceptance/templates/ACCEPTANCE_CRITERIA.template.md](acceptance/templates/ACCEPTANCE_CRITERIA.template.md) | kritva-program v2/planning/templates/ | none | template | `da941da97b13ec4c7c35122cdd7390b09806b47fc1548e10f73aa97902d3aa7d` |
 | [acceptance/templates/COMPLETION_RECORD.template.md](acceptance/templates/COMPLETION_RECORD.template.md) | same | none | template | `98c93f87534b6676c58bffd426aa0e4b5466c764ce2d332a6e490b2a17f73979` |
 | [acceptance/templates/PULL_REQUEST_TEMPLATE.md](acceptance/templates/PULL_REQUEST_TEMPLATE.md) | same | none | template | `b541b558bfb8adee3470e6dddfdccbed1e865fa015746230bdb6f1ab9870f59f` |
@@ -49,7 +49,9 @@ Each file is a byte-for-byte copy of its source. No text, link, ID or status was
 
 **Changed after copying (2026-11-15).** The `Standard:` line in the leading comment of the two README templates was changed from `v2/planning/standards/README_STANDARD.md in kritva-program` to `common/readme/README_STANDARD.md in kritva-standard`, because the line is copied into every new README. The SHA-256 values of those two templates above are those of the changed files; the source hashes were `24b8f693…` (public) and `f50c5afa…` (private). Nothing else in them changed.
 
-The acceptance standard carries the commit format (section 4), test gates, tags, definition of done and required files. The Engineering Contract states that it controls over the acceptance standard where they differ.
+**Changed after copying (2026-12-19).** In the acceptance standard, the `Relation to D-023` line (line 5) was replaced by the Owner's interim authority rule (Owner decision Q-OD-01, 2026-12-19): the approved acceptance standard controls; the Engineering Contract remains DRAFT with no independent normative effect until explicitly approved by the Owner, and its pin establishes document identity only. The SHA-256 above is that of the changed file; the copied text's hash was `449912dc…`. Nothing else in it changed.
+
+The acceptance standard carries the commit format (section 4), test gates, tags, definition of done and required files. The Engineering Contract's own text says it controls over the acceptance standard where they differ; under Owner decision Q-OD-01 (2026-12-19), that statement has no normative effect while the contract remains DRAFT. The approved acceptance standard controls until the contract is separately approved by the Owner.
 
 ## 3. Not moved
 

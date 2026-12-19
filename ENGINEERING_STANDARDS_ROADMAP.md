@@ -10,7 +10,7 @@ Copyright (c) Kritva Robotics.
 | Status | DRAFT |
 | Classification | PUBLIC |
 | Owner / Approver | Dinesh Annayya (interim, not independent) |
-| Last Updated | 2026-11-15 |
+| Last Updated | 2026-12-19 |
 | Approval | PENDING |
 
 > This roadmap proposes how the engineering standards are organised and in what order they are written. It approves no standard, tool, IP or design. Items marked PROPOSED need Owner approval.
@@ -63,7 +63,7 @@ Open follow-ups from these decisions are in section 9.
 | Acceptance standard and acceptance-criteria template | `kritva-program` v2/planning/ACCEPTANCE_STANDARD.md, templates/ | Exist; not yet read | Migrate (D-2) |
 | Status schema 2.0 | `kritva-program` schema/status.schema.json, vendored in repos | Exists | Migrate (D-2); repos keep vendored snapshots |
 | Commit format, test gates, tags, definition of done, required files | `kritva-program` v2/planning/ACCEPTANCE_STANDARD.md (sections 1 to 7, APPROVED via D-080, D-047, D-053); restated in the Engineering Contract | Exist; commit checker is `scripts/security/check_commit_format.py` | Migrate with the acceptance standard (D-2) |
-| Engineering Contract (D-023) | `kritva-core` docs/development/ENGINEERING_CONTRACT.md, pinned by SHA-256 (D-113) | DRAFT for owner approval; controls over the acceptance standard where they differ | Decide its home before migration: moving it changes the pin that other repos check (GOV-OI-003) |
+| Engineering Contract (D-023) | `kritva-core` docs/development/ENGINEERING_CONTRACT.md, pinned by SHA-256 (D-113) | DRAFT for owner approval; no independent normative effect until approved, and the acceptance standard controls meanwhile (Owner decision Q-OD-01, 2026-12-19) | Decide its home before migration: moving it changes the pin that other repos check (GOV-OI-003) |
 | Approval procedure, engineering contract compliance | `kritva-program` v2/planning/ | Exist | Stay in kritva-program (program governance); reference only |
 | Core API-first, real-time documentation, compatibility policy | `kritva-core` AGENTS.md, docs/compatibility | In force | Reference for the software standard |
 | Contract-first rules (versioning, conformance, errors) | sense, motion, mind, skill | Differ per repo | Unify (KSTD-CON-001) |
