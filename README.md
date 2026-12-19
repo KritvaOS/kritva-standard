@@ -73,7 +73,7 @@ The standards are Markdown, YAML and JSON. No build is needed. The README checke
 | Tool | Purpose | Version | Check |
 |---|---|---|---|
 | Python 3 | Run the README checker | Not pinned (3.12 was used for the last run) | `python3 --version` |
-| jsonschema, rfc3339-validator, pytest | Test-only packages for the schema check and the whole-repository test run | Exact versions in [scripts/records/requirements-ci.txt](scripts/records/requirements-ci.txt) | `python3 -m pip install -r scripts/records/requirements-ci.txt` |
+| jsonschema, rfc3339-validator, pytest | Test-only packages for the schema check and the whole-repository test run | Exact versions with hashes in [scripts/records/requirements-ci.txt](scripts/records/requirements-ci.txt) | `python3 -m pip install -r scripts/records/requirements-ci.txt` |
 
 | Command | Effect | Needs | Preview |
 |---|---|---|---|
