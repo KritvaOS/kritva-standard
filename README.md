@@ -116,11 +116,11 @@ No status file or generator exists here. Execution is described in the roadmap. 
 | Whole-repository tests | `python3 -m pytest` (`tests/`, `scripts/security/`, and the reference copies in `common/tools/`) | check | Yes (`self-validation`) | All pass |
 | Recorded hashes | `python3 scripts/records/check_recorded_hashes.py` (every SHA-256 recorded in the Markdown files, including the tables in `common/README.md` and `common/tools/README.md`; `--list` prints the full values for `sha256sum -c`) | check | Yes (`recorded-hashes`) | Each recorded hash equals the SHA-256 of the file it names |
 
-Four workflows run on pull requests: `commit-message-check` and `secret-scan` (copies of the capability repositories' workflows, KOS-STD-014), `recorded-hashes`, which runs the recorded-hash check and its tests, and `self-validation`, which runs the schema and example check, the whole-repository test run and a check that no Python bytecode is tracked. No other CI workflow exists. Schema validation of the VLSI records is described in the VLSI index.
+Four workflows run on pull requests: `commit-message-check` and `secret-scan` (copies of the capability repositories' workflows, KOS-STD-014), `recorded-hashes`, which runs the recorded-hash check and its tests, and `self-validation`, which runs the schema and example check, the whole-repository test run and a check that no Python bytecode is tracked. No other CI workflow exists. The `main` ruleset, read through the GitHub API on 2026-12-22, requires three of them: `recorded-hashes`, `self-validation` and `secret-scan`; `commit-message-check` runs but is not a required check while the commit standard is not adopted here (section 12). Schema validation of the VLSI records is described in the VLSI index.
 
 ## 12. Git Workflow and Review
 
-Changes go through Owner review. The Kritva commit standard (see [common/acceptance/ACCEPTANCE_STANDARD.md](common/acceptance/ACCEPTANCE_STANDARD.md) section 4) has not been recorded as formally adopted for this repository, and no checker is enforced here. Changes to normative text, identifiers, schemas or approval policy require explicit Owner review ([GOVERNANCE.md](GOVERNANCE.md) section 9).
+Changes go through Owner review. The Kritva commit standard (see [common/acceptance/ACCEPTANCE_STANDARD.md](common/acceptance/ACCEPTANCE_STANDARD.md) section 4) has not been recorded as formally adopted for this repository, and no commit-format checker is enforced here. Changes to normative text, identifiers, schemas or approval policy require explicit Owner review ([GOVERNANCE.md](GOVERNANCE.md) section 9).
 
 ## 13. Safety and Security
 
