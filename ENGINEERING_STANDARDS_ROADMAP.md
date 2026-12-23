@@ -10,7 +10,7 @@ Copyright (c) Kritva Robotics.
 | Status | DRAFT |
 | Classification | PUBLIC |
 | Owner / Approver | Dinesh Annayya (interim, not independent) |
-| Last Updated | 2026-12-19 |
+| Last Updated | 2026-12-23 |
 | Approval | PENDING |
 
 > This roadmap proposes how the engineering standards are organised and in what order they are written. It approves no standard, tool, IP or design. Items marked PROPOSED need Owner approval.
@@ -109,7 +109,7 @@ Requirement IDs stay in their own namespaces (for example `KIP-STD-<AREA>-NNN`, 
 | 0 Foundation | DRAFTED 2026-11-15: `GOVERNANCE.md` (KSTD-GOV-001), top-level README, VLSI index corrections; apply D-1 to new files. Awaiting Owner review | None |
 | 1 Common formats | DONE 2026-11-15 (copies, hash-verified): README standard set and document header standard in `common/readme/`; acceptance standard (with commit format, test gates, tags) and its templates in `common/acceptance/`; status schema in `common/schemas/`; Engineering Contract text in `common/contract/`. Index in `common/README.md`. Common scripts copied to `common/tools/` (checkers, PR gate, progress report, contract pin check). Remaining: pointers and cleanup in kritva-program and kritva-core, `check_source_headers.py` and copyright rollout (TLS-OI-001), Engineering Contract approval and pin (CMN-OI-007), the `vlsi` rename (CMN-OI-008) | Owner decisions D-4 to D-6 |
 | 2 Governance | KSTD-GOV-001: ID scheme, statuses, engineering vs program acceptance, waivers, evidence model generalising the KVRF idea | Phase 0 |
-| 3 Software and contracts | KSTD-SW-001 (Core as reference; Core's zero-dependency rule is a Core decision, not a general rule; C++20, lint and format gates, compatibility, real-time API documentation) and KSTD-CON-001 (versioning and 0.x rules, error codes, conformance IDs, deferred-item counting) | Phase 2 |
+| 3 Software and contracts | KSTD-SW-001 (Core as reference; Core's zero-dependency rule is a Core decision, not a general rule; C++20, lint and format gates, compatibility, real-time API documentation) and KSTD-CON-001 (versioning and 0.x rules, error codes, conformance IDs, deferred-item counting). Scope note 2026-12-23: the Owner decided on 2026-12-22 to keep KSTD-CON-001 minimal, so its first scope is versioning, the error model and `$id` style only; see the KOS-STD-008 scope note in [planning/TASKS.md](planning/TASKS.md) | Phase 2 |
 | 4 Embedded and mechanical | KSTD-EMB-001 (timing, WCET, jitter, fault and safe-state interfaces) and KSTD-MECH-001, written as planning text only; hold D-003 stays authoritative | Phase 3 |
 | 5 VLSI continuation | APB revision and profile, RTL library manifest, Edge profile and mapping, KNX-to-KIP mapping (private), later design, physical-design, timing and DFT standards | Owner decisions (section 9) |
 
