@@ -5,7 +5,7 @@
 | Document | Task inventory for `KritvaOS/kritva-standard` |
 | Status | PROPOSED (not registered in kritva-program; no weight, no credit) |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-12-19 |
+| Last Updated | 2026-12-23 |
 
 These IDs let commits in this repository carry a `Task:` footer under the Kritva commit format. They are repository-local proposals. Nothing here is a baselined program task, and a status word is not an acceptance. Acceptance follows [common/acceptance/ACCEPTANCE_STANDARD.md](../common/acceptance/ACCEPTANCE_STANDARD.md).
 
@@ -18,7 +18,7 @@ These IDs let commits in this repository carry a `Task:` footer under the Kritva
 | KOS-STD-005 | Old-copy pointers and cleanup in kritva-program and kritva-core | NOT_STARTED | GOV-OI-004 |
 | KOS-STD-006 | Checker drift control: replacement of differing local copies and the program-level hash check | IN_PROGRESS (replacement set prepared, not applied) | D-12 to D-14 |
 | KOS-STD-007 | KSTD-SW-001 software engineering standard | NOT_STARTED | Roadmap phase 3 |
-| KOS-STD-008 | KSTD-CON-001 interface contract standard | NOT_STARTED | Roadmap phase 3 |
+| KOS-STD-008 | KSTD-CON-001 interface contract standard | NOT_STARTED (scope set to minimal by the Owner on 2026-12-22; see [scope note](#kos-std-008-kstd-con-001-scope-note-2026-12-23)) | Roadmap phase 3 |
 | KOS-STD-009 | KSTD-EMB-001 embedded and real-time control standard | NOT_STARTED | Roadmap phase 4 |
 | KOS-STD-010 | KSTD-MECH-001 mechanical standard (planning text only while hold D-003 applies) | NOT_STARTED | Roadmap phase 4 |
 | KOS-STD-011 | VLSI continuation: APB profile, RTL library manifest, Edge namespace, KVRF versioning, toolchain baseline | NOT_STARTED (defaults approved 2026-11-15) | Roadmap phase 5 |
@@ -27,3 +27,18 @@ These IDs let commits in this repository carry a `Task:` footer under the Kritva
 | KOS-STD-014 | Bring kritva-standard to contract section 8 for documents-only repositories: add the `secret-scan` and `commit-message-check` workflows and a local commit checker (base copy) | DRAFTED (files prepared; awaiting merge) | Contract review 2026-11-16 |
 | KOS-STD-015 | Per-repository review register convention: proposal text only (`planning/REVIEW_REGISTER_CONVENTION.proposed.md`); not adopted, nothing mandatory | DRAFTED, awaiting Owner review | Owner request 2026-11-23 |
 | KOS-STD-016 | Prepare MMR-001 shared governance standard, schemas and report template for Owner review | DRAFTED — proposal branch; not approved or baselined | KSTD-GOV-006 (provisional); MMR implementation-readiness review |
+
+## Scope notes
+
+### KOS-STD-008: KSTD-CON-001 scope note (2026-12-23)
+
+Source: Owner instructions of 2026-12-22, 17:20 UTC: "Keep KSTD-CON-001 minimal." The decision paper the Owner answered defined minimal as versioning, the error model and `$id` style, the three areas where the repositories differ today. This note records that scope for audit finding KCI-X-05 (kritva-program issue #306). It is not the standard and adds no rule.
+
+| | Areas |
+|---|---|
+| In scope | Versioning; the error model; `$id` style |
+| Out of scope for now | Conformance-test structure; deprecation and compatibility rules |
+
+Anything else is outside this first scope until the Owner widens it. That includes the other items the roadmap's phase 3 row lists for KSTD-CON-001 (conformance IDs, deferred-item counting).
+
+The task stays NOT_STARTED: no text of KSTD-CON-001 exists, and this note sets its scope only. Writing the standard, and choosing which repositories cite it first, are separate steps for Owner review.
