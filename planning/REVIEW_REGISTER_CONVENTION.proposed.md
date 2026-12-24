@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 | Field | Value |
 |---|---|
-| Document ID | Not allocated (KSTD-GOV-006 proposed if adopted) |
+| Document ID | Not allocated (KSTD-GOV-007 proposed if adopted) |
 | Document | Per-repository review register convention |
 | Repository | `KritvaOS/kritva-standard` |
 | Version | 0.1.0 |
@@ -151,7 +151,7 @@ An adopting repository can start from this skeleton. It follows the header stand
 ## 5. Adoption path (all steps need the Owner)
 
 1. The Owner reviews this text and records any change requests.
-2. If adopted, the Owner approves it as guidance and the approval is recorded against a repository commit. Whether it becomes `KSTD-GOV-006` is an Owner choice.
+2. If adopted, the Owner approves it as guidance and the approval is recorded against a repository commit. Whether it becomes `KSTD-GOV-007` is an Owner choice (`KSTD-GOV-006` is the MMR standard's ID, Owner choice of 2026-12-24).
 3. Only after that, any repository decides on its own whether to adopt it.
 4. Any program-level check for register conformance would be a separate `kritva-program` proposal and is not suggested here.
 

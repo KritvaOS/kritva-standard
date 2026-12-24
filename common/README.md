@@ -99,7 +99,7 @@ Original IDs stay valid as aliases.
 
 The MMR-001 implementation proposal is under `governance/`:
 
-- [MMR standard proposal](governance/MMR_STANDARD.md) — provisional document ID `KSTD-GOV-006` (subject to Owner confirmation; see existing proposed GOV-002 through GOV-005 aliases below).
+- [MMR standard proposal](governance/MMR_STANDARD.md) — document ID `KSTD-GOV-006`, confirmed by the Owner (MMR-OI-001 closed 2026-12-24); the standard itself is still DRAFT and awaits approval (see existing proposed GOV-002 through GOV-005 aliases below).
 - [Schemas](governance/schemas/) — review record, canonical source reference, action reference and programme configuration (schema version 0.1.0).
 - [Report template](governance/templates/MMR_REPORT.template.md).
 - [Validation test plan](governance/MMR_VALIDATION_TESTS.md) and [non-authoritative examples](governance/examples/).
