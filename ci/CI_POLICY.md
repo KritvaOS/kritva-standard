@@ -45,7 +45,7 @@ The preflight contains only checks from this list, where the repository has some
 - repository hygiene and file headers;
 - fast unit tests.
 
-Its budget is one billed minute, and at most two. Its timeout MUST NOT exceed 10 minutes. A check that breaks the budget moves to manual validation or is made faster.
+Its budget is two billed minutes. Its timeout MUST NOT exceed 10 minutes. A check that breaks the budget moves to manual validation or is made faster.
 
 ## 4. Rules for the preflight
 
