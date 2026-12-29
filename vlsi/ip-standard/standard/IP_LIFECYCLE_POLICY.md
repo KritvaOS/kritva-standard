@@ -9,7 +9,7 @@
 | Status | DRAFT |
 | Classification | PUBLIC |
 | Owner | Dinesh Annayya |
-| Copyright Holder | Kritva Robotics |
+| Copyright Holder | Kritva Robotics Private Limited |
 | Effective Date | TBD |
 | Review Cycle | Annual, or upon a material policy change |
 | Supersedes | New document |
@@ -17,7 +17,8 @@
 | Related Standard | KRITVA IP Standard |
 | Related Policies | Open Source IP Policy; IP Adoption Process; IP Customization Policy; IP Upstream Maintenance Policy |
 
-Copyright (c) Kritva Robotics. All rights reserved, subject to the applicable repository licence and any third-party notices retained in the relevant files.
+Copyright (c) 2026 Kritva Robotics Private Limited.  
+SPDX-License-Identifier: Apache-2.0
 
 ---
 

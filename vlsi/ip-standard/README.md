@@ -1,6 +1,7 @@
 # KRITVA VLSI IP Standardization
 
-Copyright (c) Kritva Robotics.  
+Copyright (c) 2026 Kritva Robotics Private Limited.  
+SPDX-License-Identifier: Apache-2.0  
 Version: 0.1.0  
 Status: DRAFT  
 Owner: Dinesh Annayya  

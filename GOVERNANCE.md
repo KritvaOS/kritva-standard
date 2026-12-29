@@ -1,6 +1,7 @@
 # KRITVA Standards Governance
 
-Copyright (c) Kritva Robotics Private Limited.
+Copyright (c) 2026 Kritva Robotics Private Limited.
+SPDX-License-Identifier: Apache-2.0
 
 | Field | Value |
 |---|---|

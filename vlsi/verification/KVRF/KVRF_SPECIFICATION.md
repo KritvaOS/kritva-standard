@@ -9,7 +9,7 @@
 | Status | DRAFT |
 | Classification | PUBLIC |
 | Owner | Dinesh Annayya |
-| Copyright Holder | Kritva Robotics |
+| Copyright Holder | Kritva Robotics Private Limited |
 | Effective Date | TBD |
 | Review Cycle | Annual, or upon a material change to the verification framework |
 | Normative Language | RFC 2119 |
@@ -18,7 +18,8 @@
 | Reference Test Framework | cocotb |
 | Evidence Format | KVRF-schema |
 
-Copyright (c) Kritva Robotics. All rights reserved, subject to the applicable repository licence and any third-party notices retained in the relevant files.
+Copyright (c) 2026 Kritva Robotics Private Limited.  
+SPDX-License-Identifier: Apache-2.0
 
 ---
 
