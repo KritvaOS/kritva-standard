@@ -193,7 +193,7 @@ A programme MUST pin the exact standard/schema version it adopts. Updating a pin
 
 | ID | Decision | State |
 |---|---|---|
-| MMR-OI-001 | Confirm formal document ID KSTD-GOV-006 and working designation MMR-001 | OPEN |
+| MMR-OI-001 | Confirm formal document ID KSTD-GOV-006 and working designation MMR-001 | CLOSED 2026-12-24: the Owner confirmed the identifier and working designation (commit `35f15cb`, 2026-12-05), and on 2026-12-24, asked which of two documents that both named KSTD-GOV-006 keeps it, chose this standard (Owner, chat: "Yes to both", in answer to "1. Two documents share the ID KSTD-GOV-006: A, the MMR standard keeps it and the proposed review-register document gets a new ID"). The review-register convention now proposes KSTD-GOV-007 instead. Standard approval is not part of this item and remains pending |
 | MMR-OI-002 | Community review cadence, authorities and escalation route | OPEN — programme owner |
 | MMR-OI-003 | Enterprise review cadence, authorities and escalation route | OPEN — Enterprise owner |
 | MMR-OI-004 | Canonical action-record home for each programme; MMR-owned actions remain disabled until approved | RESOLVED BY SEPARATE PROGRAMME DECISIONS: PUB:D-197 and ENT:ED-113 each locate the programme-local register at `v2/planning/mmr/actions.json`; no shared register |
