@@ -5,7 +5,7 @@
 | Document | Task inventory for `KritvaOS/kritva-standard` |
 | Status | PROPOSED (not registered in kritva-program; no weight, no credit) |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-29 |
 
 These IDs let commits in this repository carry a `Task:` footer under the Kritva commit format. They are repository-local proposals. Nothing here is a baselined program task, and a status word is not an acceptance. Acceptance follows [common/acceptance/ACCEPTANCE_STANDARD.md](../common/acceptance/ACCEPTANCE_STANDARD.md).
 
@@ -27,6 +27,7 @@ These IDs let commits in this repository carry a `Task:` footer under the Kritva
 | KOS-STD-014 | Bring kritva-standard to contract section 8 for documents-only repositories: add the `secret-scan` and `commit-message-check` workflows and a local commit checker (base copy) | DRAFTED (files prepared; awaiting merge) | Contract review 2026-11-16 |
 | KOS-STD-015 | Per-repository review register convention: proposal text only (`planning/REVIEW_REGISTER_CONVENTION.proposed.md`); not adopted, nothing mandatory | DRAFTED, awaiting Owner review | Owner request 2026-11-23 |
 | KOS-STD-016 | Prepare MMR-001 shared governance standard, schemas and report template for Owner review | DRAFTED — proposal branch; not approved or baselined | KSTD-GOV-006 (identifier confirmed, MMR-OI-001 closed 2026-12-24); MMR implementation-readiness review |
+| KOS-STD-017 | CI policy: light automatic preflight, long validations started by hand (`ci/CI_POLICY.md`) | DRAFTED, awaiting Owner review | Owner request 2026-12-29 |
 
 ## Scope notes
 
