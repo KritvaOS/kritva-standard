@@ -63,7 +63,7 @@ A label names a role, not an approval. Each migrated document keeps the status i
 | [common/contract/](common/contract/ENGINEERING_CONTRACT.md) | Engineering contract text | AUTHORITATIVE role, DRAFT | By Owner approval only |
 | [common/tools/](common/tools/README.md) | Reference copies of checker scripts; see section 6 | REFERENCE | No |
 | [vlsi/](vlsi/README.md) | VLSI domain: IP standard, KVRF, schemas and templates | MIXED, DRAFT | Per file |
-| [ci/](ci/CI_POLICY.md) | CI policy for every repository: light automatic preflight, long validations by hand | AUTHORITATIVE role, DRAFT | Yes, by Owner-reviewed change |
+| [ci/](ci/CI_POLICY.md) | CI policy for every repository: light automatic preflight, long validations by hand | AUTHORITATIVE, APPROVED | Yes, by Owner-reviewed change |
 
 Domain folders for software, embedded and mechanical do not exist yet.
 
