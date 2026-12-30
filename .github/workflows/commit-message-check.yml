@@ -27,6 +27,10 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python3 scripts/security/check_commit_messages.py --range "origin/${BASE_REF}..HEAD"
+      - name: Check the commit format of this pull request (D-16, from 2026-12-29)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 scripts/security/check_commit_format.py --range "origin/${BASE_REF}..HEAD"
       - name: Test the conflict-marker checker
         run: python3 scripts/security/test_check_conflict_markers.py -v
       - name: Check changed files for merge-conflict markers

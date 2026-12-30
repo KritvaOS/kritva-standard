@@ -38,6 +38,12 @@ Reviewed 2026-11-14: kritva-core, kritva-sense, kritva-mind, kritva-motion, krit
 | D-14 | Approved: the local and program-level checker split and the drift control in `common/tools/README.md` section 6. (2026-11-15) |
 | D-10 | The kritva-program version of `check_commit_format.py` is the standard commit format checker. (2026-11-15) |
 
+Recorded later:
+
+| # | Decision |
+|---|---|
+| D-16 | kritva-standard is a documents-only repository. It is exempt from the eight engineering files of the Engineering Contract section 8 that it does not carry: `ACCEPTANCE_CRITERIA.md`, `planning/MILESTONE.md`, `planning/MILESTONE_STATUS.md`, `planning/REVIEW_CHECKLIST.md`, `planning/GIT_COMMIT_STEP.md`, `planning/CHANGELOG.md`, `Makefile` and `status/status.json`. The Kritva commit format applies to every new commit from 2026-12-29: the `commit-message-check` workflow runs `scripts/security/check_commit_format.py` on the commits of each pull request. Commits made before then are not rewritten. (Dinesh, chat, 2026-12-29: "Agree with all seven", in answer to "1. **Standard repo's rules:** exempt it from the 8 missing files, since it's only documents, and check commit messages from now on."; the options were put on 2026-12-24 as "A, exempt it from the 8 missing files, since it's only documents, and check commit messages from now on. B, comply fully. C, exempt it from both.") Audit finding KCI-STD-04, issue #19. Proposed for Owner review; merging this row is the Owner's approval. |
+
 Earlier decisions (2026-11-12) remain in force: separate namespaced requirement ID schemes, no renumbering, MUST in common standards, A/T/R enforcement classes, KVRF/cocotb default flow.
 
 Open follow-ups from these decisions are in section 9.
