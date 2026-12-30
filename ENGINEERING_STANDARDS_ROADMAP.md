@@ -1,6 +1,7 @@
 # KRITVA Engineering Standards Roadmap
 
-Copyright (c) Kritva Robotics.
+Copyright (c) 2026 Kritva Robotics Private Limited.  
+SPDX-License-Identifier: Apache-2.0
 
 | Field | Value |
 |---|---|
