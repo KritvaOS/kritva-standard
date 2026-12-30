@@ -9,12 +9,12 @@ SPDX-License-Identifier: Apache-2.0
 | Document | Continuous Integration Policy |
 | Repository | `KritvaOS/kritva-standard` |
 | Version | 0.1.0 |
-| Status | DRAFT |
+| Status | APPROVED |
 | Classification | PUBLIC |
 | Owner | Dinesh Annayya (`dineshannayya`) |
-| Last Updated | 2026-12-29 |
+| Last Updated | 2026-12-30 |
 
-> **Status notice:** This document is DRAFT. It writes down the CI policy that the Owner gave on 2026-12-29 and proposes how to apply it. It becomes normative only after explicit Owner approval, recorded in section 12. No repository has to follow it before its own rollout is approved.
+> **Status notice:** This document is APPROVED: the Owner approved version 0.1.0 on 2026-12-30, recorded in section 12. It writes down the CI policy that the Owner gave on 2026-12-29 and proposes how to apply it. No repository has to follow it before its own rollout is approved.
 
 ---
 
@@ -118,7 +118,7 @@ GitHub offers a new `workflow_dispatch` workflow only when its file is on the de
 
 | ID | Item | State |
 |---|---|---|
-| CIP-OI-001 | Approval of this document and of its ID | OPEN, Owner |
+| CIP-OI-001 | Approval of this document and of its ID | Document: CLOSED 2026-12-30, approved (section 12). ID: OPEN, Owner |
 | CIP-OI-002 | Order of the rollout to the other repositories | OPEN, Owner |
 | CIP-OI-003 | Which existing scheduled or security workflows are exceptions under section 8 | OPEN, per repository |
 
@@ -127,7 +127,9 @@ GitHub offers a new `workflow_dispatch` workflow only when its file is on the de
 | Field | Value |
 |---|---|
 | Version | 0.1.0 |
-| Status | DRAFT |
+| Status | APPROVED |
 | Approver | Dinesh Annayya (`dineshannayya`) |
-| Approval date | PENDING |
-| Approval commit | PENDING |
+| Approval date | 2026-12-30 |
+| Approval commit | `e519de658d52d7c1fba7952c0ff638acd9ecff3c` (merge of #35; the approved text was last changed in `b7afe6d9f1bb1b8c525e4e5f83f863170599caf9`) |
+
+**Approval statement:** The Owner approved version 0.1.0 as written on 2026-12-30 (chat: "Yes, I approve it", in answer to "Do you approve the policy as written?"). This is Owner approval, not independent review. The change that records it touches status and approval lines only, no rule.
