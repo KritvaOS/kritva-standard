@@ -18,7 +18,7 @@ These IDs let commits in this repository carry a `Task:` footer under the Kritva
 | KOS-STD-005 | Old-copy pointers and cleanup in kritva-program and kritva-core | NOT_STARTED | GOV-OI-004 |
 | KOS-STD-006 | Checker drift control: replacement of differing local copies and the program-level hash check | IN_PROGRESS (replacement set prepared, not applied) | D-12 to D-14 |
 | KOS-STD-007 | KSTD-SW-001 software engineering standard | NOT_STARTED | Roadmap phase 3 |
-| KOS-STD-008 | KSTD-CON-001 interface contract standard | NOT_STARTED (scope set to minimal by the Owner on 2026-12-22 and confirmed on 2026-12-29; see [scope note](#kos-std-008-kstd-con-001-scope-note-2026-12-23)) | Roadmap phase 3 |
+| KOS-STD-008 | KSTD-CON-001 interface contract standard | DRAFTED, awaiting Owner review: PROPOSED text in [INTERFACE_CONTRACT_STANDARD.proposed.md](INTERFACE_CONTRACT_STANDARD.proposed.md) (scope set to minimal by the Owner on 2026-12-22 and confirmed on 2026-12-29; see [scope note](#kos-std-008-kstd-con-001-scope-note-2026-12-23)) | Roadmap phase 3 |
 | KOS-STD-009 | KSTD-EMB-001 embedded and real-time control standard | NOT_STARTED | Roadmap phase 4 |
 | KOS-STD-010 | KSTD-MECH-001 mechanical standard (planning text only while hold D-003 applies) | NOT_STARTED | Roadmap phase 4 |
 | KOS-STD-011 | VLSI continuation: APB profile, RTL library manifest, Edge namespace, KVRF versioning, toolchain baseline | NOT_STARTED (defaults approved 2026-11-15) | Roadmap phase 5 |
@@ -45,3 +45,5 @@ Anything else is outside this first scope until the Owner widens it. That includ
 Confirmed: the Owner confirmed this scope, including what is out of scope for now, on 2026-12-29 (chat: "Agree with all seven", in answer to "4. **Interface standard:** keep the scope you merged in Standard #29.").
 
 The task stays NOT_STARTED: no text of KSTD-CON-001 exists, and this note sets its scope only. Writing the standard, and choosing which repositories cite it first, are separate steps for Owner review.
+
+Update (2026-12-31): the Owner chose the style for each of the three areas (chat, 05:29 UTC: "Agree with all three"). The PROPOSED text is [INTERFACE_CONTRACT_STANDARD.proposed.md](INTERFACE_CONTRACT_STANDARD.proposed.md); the task is DRAFTED and awaits Owner review. Adopting the text in each repository is a separate step.
