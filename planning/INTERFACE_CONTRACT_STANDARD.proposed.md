@@ -77,7 +77,7 @@ Nothing changes in any repository because this text exists. The table records wh
 | Repository | Versioning | Error model | `$id` | Change to adopt |
 |---|---|---|---|---|
 | kritva-skill | `contract_version`, any SemVer accepted | as section 3 | URN | Accept only the schema's own version (2.2) |
-| kritva-mind | as section 2, but the version has no `-draft` label while the contract is PROPOSED | as section 3 | URN | Add the `-draft` label (2.4) |
+| kritva-mind | as section 2 (`0.1.0`; the contract is PROPOSED and its documents called it `0.1.0-draft`) | as section 3 | URN | None to the schemas; the documents use `0.1.0` (kritva-mind #74) |
 | kritva-sense | one version accepted; the stream uses `stream_version` | no error report (3.6) | web address on github.com | A new contract version: URNs, and `contract_version` in the stream. Breaks existing stream documents |
 | kritva-sdk | follows its Sense copies | Python exceptions, outside these JSON rules | upstream `$id` kept | Re-copy the Sense schemas after a new Sense contract version |
 | kritva-motion | `contract_version`, any SemVer accepted | one `error` object, no severity, open code list | web address on github.com | A new contract revision: URNs, one version accepted, `errors` with severity and a closed code list. Breaks existing submission results |
